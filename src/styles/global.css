@@ -249,7 +249,8 @@ section[id], #produtos { scroll-margin-top: 24px; }
 }
 .about__layout { max-width: var(--content-width); margin: 0 auto; padding: var(--section-space) var(--gutter); display: flex; flex-wrap: wrap; gap: 40px 64px; }
 .about__layout-2 { flex: 1 1 360px; min-width: 0; }
-.about__layout-3 { aspect-ratio: 5 / 4; background: var(--color-surface); border: 1px solid var(--color-line); display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; color: var(--color-muted); font-size: 15px; }
+.about__photo { display: block; width: 100%; height: auto; border: 1px solid var(--color-line); box-sizing: border-box; }
+.contact__email { color: inherit; overflow-wrap: anywhere; }
 .about__layout-4 { flex: 1 1 480px; min-width: 0; }
 .about__copy { margin: 0 0 16px; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--color-muted); }
 .about__title { margin: 0; font-size: var(--font-section); line-height: 1.08; letter-spacing: -0.035em; font-weight: 600; }

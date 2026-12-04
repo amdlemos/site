@@ -12,9 +12,9 @@ import { site } from '../config/site';
 <div class="footer__layout-4">
 <div class="footer__layout-5"><p class="footer__copy-2">Serviços</p><a href="#servicos" class="footer__link">Criação de sites</a><a href="#servicos" class="footer__link">SEO local</a><a href="#servicos" class="footer__link">Manutenção</a></div>
 <div class="footer__layout-5"><p class="footer__copy-2">Empresa</p><a href="#sobre" class="footer__link">Sobre</a><a href="#caso" class="footer__link">Casos</a><a href="#produtos" class="footer__link">Produtos</a></div>
-<div class="footer__layout-5"><p class="footer__copy-2">Contato</p><span>{site.address || '[Endereço pendente]'}</span><span>{site.phone || '[Telefone pendente]'}</span><span>{site.email || '[E-mail pendente]'}</span></div>
+<div class="footer__layout-5"><p class="footer__copy-2">Contato</p>{site.address && <span>{site.address}</span>}{site.phone && <span>{site.phone}</span>}{site.email && <a href={`mailto:${site.email}`} class="footer__link">{site.email}</a>}</div>
 </div>
 </div>
-<div class="footer__layout-6"><span>© 2026 AMDLEMOS · CNPJ {site.cnpj || '[CNPJ pendente]'}</span><span class="footer__mark">23°25′ S · 51°56′ O</span></div>
+<div class="footer__layout-6"><span>© 2026 AMDLEMOS{site.cnpj && ` · CNPJ ${site.cnpj}`}</span><span class="footer__mark">23°25′ S · 51°56′ O</span></div>
 </div>
 </footer>

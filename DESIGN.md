@@ -92,3 +92,7 @@ Não inventamos resultados, estatísticas, ranking, preço, prazo, endereço, co
 A página tem landmarks, um H1, skip link, foco visível, FAQ em details/summary e dados estruturados Organization. O HTML é estático; application/ld+json é apenas dados. Não há hidratação, JavaScript de interface, dependência nova, formulário operacional, backend, CMS, blog, analytics ou deploy.
 
 Validar com npm run check, npm run build e git diff --check. Conferir a composição atual em 390, 768, 1024, 1440 e 1920 px, altura natural, overflow, teclado e destinos internos. Comparar a identidade com o artefato, e a hierarquia visual com a referência pública da Filament. Build/check são executáveis com as dependências instaladas; a inspeção visual em navegador continua pendente se o ambiente bloquear HTTP/Chromium. Não declarar essa inspeção aprovada a partir de leitura de CSS.
+
+## Dados confirmados e pendências ocultas
+
+A seção Sobre usa uma foto própria de Maringá (praça arborizada, recorte 5:4, sem metadados). O e-mail público é contato@amdlemos.com. CNPJ, endereço e telefone ficam ocultos enquanto vazios em site.ts, até existirem endereço fiscal e número exclusivos da empresa, para não expor dados pessoais. Não há depoimento da CYMH, por isso o bloco foi removido. Os resultados do caso foram confirmados pelo responsável e podem receber uma análise mais detalhada depois. Estas decisões substituem as pendências citadas acima.

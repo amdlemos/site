@@ -6,7 +6,7 @@ export const site = {
   origin: '', // Origem pública HTTPS, sem caminho, consulta ou fragmento.
   whatsapp: '', // Número real com DDI e DDD, somente dígitos.
   phone: '', // Telefone real no formato de apresentação.
-  email: '',
+  email: 'contato@amdlemos.com',
   address: '',
   cnpj: '',
   cymhUrl: 'https://cymhseguros.com.br/', // URL HTTPS real do projeto; não inferir pelo nome.
