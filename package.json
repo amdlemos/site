@@ -1,23 +1,19 @@
 {
-  "name": "amdlemos",
+  "name": "amdlemos-monorepo",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "engines": {
     "node": ">=22.12.0"
   },
+  "workspaces": [
+    "sites/*"
+  ],
   "scripts": {
-    "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview",
-    "check": "astro check",
+    "dev": "npm run dev -w sites/amdlemos",
+    "build": "npm run build -w sites/amdlemos",
+    "preview": "npm run preview -w sites/amdlemos",
+    "check": "npm run check -w sites/amdlemos",
     "ascii-art": "node scripts/ascii-art.mjs"
-  },
-  "dependencies": {
-    "astro": "7.3.5"
-  },
-  "devDependencies": {
-    "@astrojs/check": "^0.9.4",
-    "typescript": "^5.9.3"
   }
 }
