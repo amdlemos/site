@@ -95,7 +95,8 @@ Mensagem de commit: `feat: interface do editor de blocos`.
 
 ## T4 — Documentação
 
-Arquivos: `packages/blocos/README.md`, `sites/amdlemos/CLAUDE.md`, `README.md` da raiz.
+Arquivos: `packages/blocos/README.md`, `sites/amdlemos/CLAUDE.md`, `README.md` e `CLAUDE.md` da
+raiz (comandos e o papel de `apps/`).
 
 Trabalho: como ativar o editor num site e o que ele grava; no site, onde abrir e que o JSON
 continua sendo revisado e commitado à mão.

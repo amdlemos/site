@@ -9,14 +9,14 @@ npm workspaces monorepo for AMDLEMOS.
 - `sites/amdlemos/` — the institutional site, published at amdlemos.com. Read `sites/amdlemos/CLAUDE.md` before working there; `sites/amdlemos/DESIGN.md` is its decision record.
 - `packages/blocos/` — `@amdlemos/blocos`, reusable Astro components shipped as source (`.astro` and `.ts`, no build step). See `packages/blocos/README.md`.
 - `plans/` — one folder per PR, recording decisions.
-- `apps/` — reserved for the block editor (plan 002).
+- `apps/` — reserved for the hosted version of the block editor.
 
 ## Commands
 
 Node.js >= 22.12. No test suite or linter; validation is type-check plus build. Run from the repository root:
 
-- `npm run dev` — Astro dev server for the site
-- `npm run check` — `astro check` (TypeScript/Astro diagnostics) on the site
+- `npm run dev` — Astro dev server for the site; the block editor opens at `/_blocos/`
+- `npm run check` — `tsc` on `@amdlemos/blocos`, then `astro check` (TypeScript/Astro diagnostics) on the site
 - `npm run build` — static build to `sites/amdlemos/dist/`
 - `npm run preview` — serve the built output
 - `npm run ascii-art -- --help` — ASCII art generator from `@amdlemos/blocos`
