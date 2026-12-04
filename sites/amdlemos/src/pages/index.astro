@@ -1,32 +1,18 @@
 ---
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
-import Hero from '../components/Hero.astro';
-import ServiceOverview from '../components/ServiceOverview.astro';
-import Benefits from '../components/Benefits.astro';
-import Services from '../components/Services.astro';
-import CymhCase from '../components/CymhCase.astro';
-import Process from '../components/Process.astro';
-import About from '../components/About.astro';
-import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider.astro';
-import { catedral } from '@amdlemos/blocos/ascii/arts/catedral';
-import Faq from '../components/Faq.astro';
-import Contact from '../components/Contact.astro';
+import Blocks from '@amdlemos/blocos/blocks/Blocks.astro';
+import { components } from '../blocks/components';
 import SiteFooter from '../components/SiteFooter.astro';
+
+const home = await getEntry('pages', 'home');
+if (!home) throw new Error('Página não encontrada: src/content/pages/home.json.');
 ---
 <BaseLayout>
   <SiteHeader />
   <main id="conteudo" tabindex="-1">
-    <Hero />
-    <ServiceOverview />
-    <Services />
-    <Benefits />
-    <CymhCase />
-    <Process />
-    <About />
-    <AsciiDivider art={catedral} size={6}labels={['</section>', '<section id="duvidas">']} captions={['Maringá · PR', '23°25′ S · 51°56′ O']} />
-    <Faq />
-    <Contact />
+    <Blocks components={components} blocks={home.data.blocks} />
   </main>
   <SiteFooter />
 </BaseLayout>

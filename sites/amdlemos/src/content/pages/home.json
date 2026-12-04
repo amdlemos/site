@@ -1,0 +1,22 @@
+{
+  "blocks": [
+    { "type": "hero", "props": {} },
+    { "type": "service-overview", "props": {} },
+    { "type": "services", "props": {} },
+    { "type": "benefits", "props": {} },
+    { "type": "cymh-case", "props": {} },
+    { "type": "process", "props": {} },
+    { "type": "about", "props": {} },
+    {
+      "type": "ascii-divider",
+      "props": {
+        "art": "catedral",
+        "size": 6,
+        "labels": ["</section>", "<section id=\"duvidas\">"],
+        "captions": ["Maringá · PR", "23°25′ S · 51°56′ O"]
+      }
+    },
+    { "type": "faq", "props": {} },
+    { "type": "contact", "props": {} }
+  ]
+}

@@ -18,7 +18,10 @@
     "./ascii/AsciiArt.astro": "./src/ascii/AsciiArt.astro",
     "./ascii/AsciiDivider.astro": "./src/ascii/AsciiDivider.astro",
     "./ascii/art": "./src/ascii/art.ts",
-    "./ascii/arts/*": "./src/ascii/arts/*.ts"
+    "./ascii/arts/*": "./src/ascii/arts/*.ts",
+    "./ascii/block": "./src/ascii/block.ts",
+    "./blocks": "./src/blocks/blocks.ts",
+    "./blocks/Blocks.astro": "./src/blocks/Blocks.astro"
   },
   "bin": {
     "ascii-art": "./bin/ascii-art.mjs"
