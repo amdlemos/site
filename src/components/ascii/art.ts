@@ -6,6 +6,7 @@
  * As duas aceitam String.raw com quebra de linha logo depois da crase, para o desenho ficar legível
  * no código. Espaços no fim das linhas podem faltar: as linhas são completadas até a mais longa.
  * Cada célula mede 0,6 × 1,1 em (fonte monoespaçada com line-height 1,1); gere a arte nessa proporção.
+ * Para criar uma arte a partir de uma foto, use scripts/ascii-art.mjs (npm run ascii-art -- --help).
  */
 export interface AsciiArt {
   rows: string;
