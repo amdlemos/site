@@ -1,9 +1,117 @@
 {
   "blocks": [
-    { "type": "hero", "props": {} },
-    { "type": "service-overview", "props": {} },
-    { "type": "services", "props": {} },
-    { "type": "benefits", "props": {} },
+    {
+      "type": "hero",
+      "props": {
+        "eyebrow": "Sites e sistemas · Maringá · PR",
+        "title": "Um site à altura do seu trabalho.",
+        "description": "Sites institucionais para empresas de Maringá e região, feitos para apresentar seu negócio, apoiar sua presença nas buscas e facilitar o contato.",
+        "primary": { "label": "Conversar sobre meu site", "href": "#contato" },
+        "secondary": { "label": "Ver um caso real", "href": "#caso" },
+        "showcase": {
+          "name": "CYMH Corretora de Seguros",
+          "desktopAlt": "Página inicial do site da CYMH Corretora de Seguros, feito pela AMDLEMOS.",
+          "mobileAlt": "O mesmo site da CYMH no celular."
+        }
+      }
+    },
+    {
+      "type": "service-overview",
+      "props": {
+        "label": "Representação de um site institucional com presença local e contato direto",
+        "site": {
+          "label": "Site institucional",
+          "title": "Tudo o que\nseu site precisa.",
+          "copy": "Conteúdo claro. Visual próprio. Navegação simples.",
+          "pages": [
+            { "name": "Empresa", "caption": "Seu negócio" },
+            { "name": "Serviços", "caption": "O que você faz" },
+            { "name": "Contato", "caption": "Como falar" }
+          ]
+        },
+        "local": {
+          "label": "Presença local",
+          "town": "Maringá",
+          "region": "e região",
+          "meta": "busca · presença · contato"
+        },
+        "contact": {
+          "label": "Contato direto",
+          "title": "O próximo passo,\nsempre à mão.",
+          "path": ["Site", "WhatsApp"]
+        }
+      }
+    },
+    {
+      "type": "services",
+      "props": {
+        "title": "Da criação à manutenção.",
+        "description": "Sites institucionais para empresas de Maringá e região, com presença local, integrações e suporte.",
+        "cards": [
+          {
+            "id": "site-institucional",
+            "kind": "site",
+            "title": "Site institucional",
+            "copy": "Páginas claras sobre quem você é, o que faz e como contratar. Texto, estrutura e visual feitos sob medida para o seu negócio. A partir de R$ 800, com valor e prazo combinados antes de começar.",
+            "deliverablesLabel": "Entregas do site institucional",
+            "deliverables": ["Estrutura e conteúdo", "Visual sob medida", "Experiência no celular"]
+          },
+          {
+            "id": "seo-local",
+            "kind": "local",
+            "title": "SEO local",
+            "copy": "Configuração técnica, dados estruturados e Perfil da Empresa no Google alinhados para ajudar sua empresa a aparecer nas buscas da região.",
+            "deliverablesLabel": "Entregas de SEO local",
+            "deliverables": ["Configuração técnica", "Dados estruturados", "Perfil da Empresa"]
+          },
+          {
+            "id": "integracoes",
+            "kind": "integrations",
+            "title": "Integrações",
+            "copy": "WhatsApp, mapas, formulários, agendamento e medição de visitas, ligados ao site do jeito que sua rotina precisa.",
+            "deliverablesLabel": "Possibilidades de integração",
+            "deliverables": ["WhatsApp e mapas", "Formulários e agenda", "Medição de visitas"]
+          },
+          {
+            "id": "suporte",
+            "kind": "support",
+            "title": "Manutenção e suporte",
+            "copy": "Atualizações, backups, segurança e pequenas alterações por um valor mensal fixo. Pediu, a gente resolve.",
+            "deliverablesLabel": "Entregas de manutenção e suporte",
+            "deliverables": ["Atualizações e backups", "Segurança", "Pequenas alterações"]
+          }
+        ],
+        "products": {
+          "label": "Produtos próprios de software",
+          "status": "Planejados. Detalhes pendentes."
+        }
+      }
+    },
+    {
+      "type": "benefits",
+      "props": {
+        "eyebrow": "Para sua rotina",
+        "title": "Um site não é enfeite. É onde o cliente decide se vai falar com você.",
+        "items": [
+          {
+            "title": "Encontrado no Google",
+            "copy": "Estrutura e conteúdo pensados para buscas locais, integrados ao seu Perfil da Empresa no Google."
+          },
+          {
+            "title": "Rápido no celular",
+            "copy": "Pensado para visitas pelo celular. O site abre rápido mesmo no 4G, sem travar e sem perder o cliente."
+          },
+          {
+            "title": "Contato a um toque",
+            "copy": "WhatsApp, telefone, rota no mapa e formulário sempre à mão. Quem quer falar com você, fala."
+          },
+          {
+            "title": "Sem dor de cabeça",
+            "copy": "Domínio, hospedagem, segurança e atualizações cuidados por nós. Você cuida da sua empresa."
+          }
+        ]
+      }
+    },
     { "type": "cymh-case", "props": {} },
     { "type": "process", "props": {} },
     { "type": "about", "props": {} },

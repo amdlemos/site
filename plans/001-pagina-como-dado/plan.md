@@ -33,9 +33,12 @@ promoção de blocos do site para o pacote e pacote de tokens.
 - Dados confirmados do negócio continuam em `src/config/site.ts`, com a validação que já têm; os
   blocos do site continuam lendo de lá. O JSON guarda só texto editorial, sem duplicar contato.
 - Cabeçalho e rodapé continuam no layout: são moldura da página, não blocos escolhidos por página.
-- A janela de código do hero passa a mostrar a marcação gerada a partir das mesmas props. Com o
-  texto no JSON, o fonte do Hero.astro mostraria expressões como `{title}`; a marcação gerada
-  continua verdadeira e deixa a janela igual à de hoje.
+- A janela de código do hero continua lendo o próprio Hero.astro, com os números de linha reais,
+  e troca cada expressão `{caminho}` do trecho pelo valor da prop. Com o texto no JSON, o fonte
+  mostraria `{title}` cru; com a troca, a janela mostra a marcação que a página recebe. Só os
+  números mudam, porque o trecho desce no arquivo: fixá-los em 40 obrigaria a espremer o código.
+- Números de ordem (01, 02…) de cartões e itens saem da posição na lista, não do JSON: são só
+  marcadores de ordem, e reordenar no editor não pode deixá-los fora de sequência.
 - O separador escolhe a arte por nome (`catedral`) entre as artes do pacote: o JSON não guarda
   desenho. O schema transforma o nome na arte, e `AsciiDivider` continua recebendo a arte.
 
@@ -71,11 +74,12 @@ Arquivos: `Hero.astro`, `ServiceOverview.astro`, `Services.astro` e `Benefits.as
 `sites/amdlemos/src/components/`, `sites/amdlemos/src/blocks/schemas.ts`, `home.json`.
 
 Trabalho: cada seção recebe seus textos e listas por props com schema; os textos vão para o JSON.
-A janela de código do hero monta as linhas da marcação a partir das props, com os mesmos números
-de linha e destaque de hoje.
+A janela de código do hero troca as expressões do trecho pelos valores das props, com o destaque
+de hoje.
 
-Aceite: HTML igual ao de antes, salvo `data-astro-cid`; nenhum texto editorial dessas seções sobra
-nos componentes; mudar o título no JSON muda o H1 e a linha destacada da janela.
+Aceite: HTML igual ao de antes, salvo `data-astro-cid` e os números da janela do hero, que seguem a
+posição real do trecho em Hero.astro; nenhum texto editorial dessas seções sobra nos componentes;
+mudar o título no JSON muda o H1 e a linha destacada da janela.
 
 Comandos de teste: `npm run check`, `npm run build`, `git diff --check` e comparação do HTML.
 
