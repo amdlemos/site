@@ -37,6 +37,9 @@ páginas, upload de imagens, desfazer, arrastar para reordenar e o cymh-site.
 - Cliente em TypeScript sem framework: os formulários são árvores simples, e uma dependência de UI
   não se paga num editor local. O pacote ganha `tsconfig` e `check` com `tsc`, porque o cliente não
   é importado pelo site e escaparia do `astro check`.
+- A página do editor carrega os estilos por `<link>`, não por import no cliente: CSS importado liga
+  o HMR do Vite na página, e cada gravação recarregaria o próprio editor, fechando os blocos e
+  perdendo a rolagem. Só a prévia recarrega.
 
 ## Itens de revisão → tarefa
 
@@ -77,7 +80,9 @@ Mensagem de commit: `feat: integração do editor de blocos no servidor de desen
 ## T3 — Interface do editor
 
 Arquivos: `packages/blocos/src/editor/client.ts`, `packages/blocos/src/editor/editor.css`,
-`packages/blocos/src/editor/integration.ts` (página que carrega o cliente).
+`packages/blocos/src/editor/integration.ts` (página que carrega o cliente),
+`packages/blocos/package.json` (exports do cliente e dos estilos, que o Vite resolve pelo nome do
+pacote).
 
 Trabalho: lista de blocos com incluir, remover e mover; formulário por tipo de campo (texto,
 texto longo, número, lista de opções, objeto, lista, par); salvar com os erros nos campos; prévia

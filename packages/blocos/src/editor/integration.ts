@@ -108,9 +108,11 @@ function shell() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editor de blocos</title>
+<link rel="stylesheet" href="/@id/@amdlemos/blocos/editor/editor.css">
 </head>
 <body>
 <div id="app"></div>
+<script type="module" src="/@id/@amdlemos/blocos/editor/client"></script>
 </body>
 </html>
 `;

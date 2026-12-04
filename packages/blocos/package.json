@@ -22,7 +22,9 @@
     "./ascii/block": "./src/ascii/block.ts",
     "./blocks": "./src/blocks/blocks.ts",
     "./blocks/Blocks.astro": "./src/blocks/Blocks.astro",
-    "./editor": "./src/editor/integration.ts"
+    "./editor": "./src/editor/integration.ts",
+    "./editor/client": "./src/editor/client.ts",
+    "./editor/editor.css": "./src/editor/editor.css"
   },
   "bin": {
     "ascii-art": "./bin/ascii-art.mjs"
