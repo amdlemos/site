@@ -56,17 +56,52 @@ const benefits = z.strictObject({
   items: z.array(z.strictObject({ title: text, copy: text })).min(1),
 });
 
+const cymhCase = z.strictObject({
+  eyebrow: text,
+  title: text,
+  meta: text,
+  description: text,
+  resultsTitle: text,
+  results: z.array(text).min(1),
+  disclaimer: text,
+  linkLabel: text,
+  shots: z.strictObject({ desktopAlt: text, servicesAlt: text, mobileAlt: text }),
+});
+
+const processSteps = z.strictObject({
+  eyebrow: text,
+  title: text,
+  steps: z.array(z.strictObject({ title: text, copy: text })).min(1),
+});
+
+const about = z.strictObject({
+  eyebrow: text,
+  title: text,
+  description: text,
+  note: text,
+  facts: z.array(z.strictObject({ term: text, value: text })),
+  photoAlt: text,
+});
+
+const faq = z.strictObject({
+  title: text,
+  description: text,
+  questions: z.array(z.strictObject({ question: text, answer: text })).min(1),
+});
+
+const contact = z.strictObject({ title: text, whatsappLabel: text, emailLabel: text });
+
 export const schemas = {
   hero,
   'service-overview': serviceOverview,
   services,
   benefits,
-  'cymh-case': z.strictObject({}),
-  process: z.strictObject({}),
-  about: z.strictObject({}),
+  'cymh-case': cymhCase,
+  process: processSteps,
+  about,
   'ascii-divider': asciiDividerProps,
-  faq: z.strictObject({}),
-  contact: z.strictObject({}),
+  faq,
+  contact,
 } satisfies BlockSchemas;
 
 /** Props que o componente de um tipo de bloco recebe, já validadas. */

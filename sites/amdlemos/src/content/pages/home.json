@@ -112,9 +112,67 @@
         ]
       }
     },
-    { "type": "cymh-case", "props": {} },
-    { "type": "process", "props": {} },
-    { "type": "about", "props": {} },
+    {
+      "type": "cymh-case",
+      "props": {
+        "eyebrow": "Caso real",
+        "title": "CYMH Corretora de Seguros",
+        "meta": "Maringá, PR · Site institucional e SEO local",
+        "description": "Desenvolvemos e otimizamos o site da corretora com foco em presença local: estrutura das páginas, conteúdo sobre cada tipo de seguro, dados da empresa organizados para o Google e contato direto pelo WhatsApp.",
+        "resultsTitle": "O que observamos após a publicação",
+        "results": [
+          "Presença no bloco de mapas do Google (Local Pack) em buscas locais da corretora.",
+          "Boas posições orgânicas em consultas específicas de seguros em Maringá.",
+          "O Google passou a usar o site como fonte para descrever a empresa."
+        ],
+        "disclaimer": "Resultados observados neste projeto. Posições no Google variam e nenhuma empresa séria pode garanti-las.",
+        "linkLabel": "Visitar o site da CYMH",
+        "shots": {
+          "desktopAlt": "Página inicial do site da CYMH Corretora de Seguros no desktop, com o título Confiança e solidez para proteger você.",
+          "servicesAlt": "Página de produtos e serviços do site da CYMH, com seguros, consórcios e financiamentos.",
+          "mobileAlt": "Página inicial do site da CYMH no celular."
+        }
+      }
+    },
+    {
+      "type": "process",
+      "props": {
+        "eyebrow": "Como funciona",
+        "title": "Quatro etapas, prazo e valor combinados antes de começar.",
+        "steps": [
+          {
+            "title": "Conversa",
+            "copy": "Entendemos sua empresa, seus clientes e o que o site precisa resolver."
+          },
+          {
+            "title": "Proposta",
+            "copy": "Escopo, prazo e valor por escrito. Sem surpresa no meio do caminho."
+          },
+          {
+            "title": "Construção",
+            "copy": "Você acompanha, comenta e aprova cada parte antes de ir ao ar."
+          },
+          {
+            "title": "No ar e acompanhado",
+            "copy": "Publicamos, configuramos o Google e seguimos cuidando do site."
+          }
+        ]
+      }
+    },
+    {
+      "type": "about",
+      "props": {
+        "eyebrow": "Sobre a AMDLEMOS",
+        "title": "Você fala direto com quem faz o seu site.",
+        "description": "A AMDLEMOS cria e cuida de sites para pequenas empresas de Maringá e região, sem intermediários e sem pacote engessado.",
+        "note": "Além dos serviços, planejamos produtos próprios de software. Detalhes serão apresentados após validação.",
+        "facts": [
+          { "term": "Sede", "value": "Maringá, PR" },
+          { "term": "Atendimento", "value": "Presencial ou online" }
+        ],
+        "photoAlt": "Praça arborizada em Maringá, com prédios ao fundo."
+      }
+    },
     {
       "type": "ascii-divider",
       "props": {
@@ -124,7 +182,42 @@
         "captions": ["Maringá · PR", "23°25′ S · 51°56′ O"]
       }
     },
-    { "type": "faq", "props": {} },
-    { "type": "contact", "props": {} }
+    {
+      "type": "faq",
+      "props": {
+        "title": "Dúvidas frequentes",
+        "description": "Não achou a sua? Pergunte pelo WhatsApp.",
+        "questions": [
+          {
+            "question": "Quanto custa um site?",
+            "answer": "Sites institucionais começam em R$ 800. O valor final depende do que o seu projeto realmente precisa e é combinado antes de começar."
+          },
+          {
+            "question": "Em quanto tempo fica pronto?",
+            "answer": "A partir de 7 dias úteis, contados depois que você envia as informações e os materiais necessários. Antes de começar, combinamos o prazo do seu projeto."
+          },
+          {
+            "question": "Vocês garantem primeiro lugar no Google?",
+            "answer": "Não, e desconfie de quem garante. Fazemos o site do jeito que o Google entende e valoriza; o posicionamento depende também da concorrência e do histórico da empresa."
+          },
+          {
+            "question": "Preciso ter domínio e hospedagem?",
+            "answer": "Não. Cuidamos disso. Se você já tiver, aproveitamos o que existe."
+          },
+          {
+            "question": "Atendem fora de Maringá?",
+            "answer": "Sim. Atendemos Sarandi, Paiçandu, Mandaguari e toda a região, e também empresas de outras cidades por videochamada."
+          }
+        ]
+      }
+    },
+    {
+      "type": "contact",
+      "props": {
+        "title": "Vamos conversar sobre o site da sua empresa?",
+        "whatsappLabel": "Chamar no WhatsApp",
+        "emailLabel": "Ou escreva para"
+      }
+    }
   ]
 }
