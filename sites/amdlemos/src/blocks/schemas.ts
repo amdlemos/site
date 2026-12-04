@@ -4,92 +4,162 @@ import { asciiDividerProps } from '@amdlemos/blocos/ascii/block';
 
 /**
  * Props editáveis de cada tipo de bloco do site. Sem componentes: o content.config.ts importa este
- * arquivo para validar as páginas. O componente de cada tipo fica em components.ts.
+ * arquivo para validar as páginas. O componente de cada tipo fica em components.ts. Cada bloco e
+ * cada campo levam o rótulo que o editor mostra (title); multiline pede caixa de texto.
  */
 
-/** Texto obrigatório. Em títulos, \n quebra a linha. */
-const text = z.string().min(1);
-const link = z.strictObject({ label: text, href: text });
+/** Texto obrigatório de uma linha. */
+const line = (title: string) => z.string().min(1).meta({ title });
+/** Texto obrigatório longo, editado em caixa de texto. */
+const paragraph = (title: string) => z.string().min(1).meta({ title, multiline: true });
+/** Título em que cada linha do campo vira uma linha na página (\n no JSON). */
+const lines = (title: string) =>
+  z.string().min(1).meta({ title, multiline: true, description: 'Cada linha do campo vira uma linha do título.' });
+const link = (title: string) => z.strictObject({ label: line('Texto'), href: line('Destino') }).meta({ title });
 
-const hero = z.strictObject({
-  eyebrow: text,
-  title: text,
-  description: text,
-  primary: link,
-  secondary: link,
-  showcase: z.strictObject({ name: text, desktopAlt: text, mobileAlt: text }),
-});
+const hero = z
+  .strictObject({
+    eyebrow: line('Marcador'),
+    title: line('Título (H1)'),
+    description: paragraph('Descrição'),
+    primary: link('Ação principal'),
+    secondary: link('Ação secundária'),
+    showcase: z
+      .strictObject({
+        name: line('Nome do site na barra'),
+        desktopAlt: paragraph('Texto alternativo da captura no computador'),
+        mobileAlt: paragraph('Texto alternativo da captura no celular'),
+      })
+      .meta({ title: 'Vitrine' }),
+  })
+  .meta({ title: 'Abertura' });
 
-const serviceOverview = z.strictObject({
-  label: text,
-  site: z.strictObject({
-    label: text,
-    title: text,
-    copy: text,
-    pages: z.array(z.strictObject({ name: text, caption: text })).length(3),
-  }),
-  local: z.strictObject({ label: text, town: text, region: text, meta: text }),
-  contact: z.strictObject({ label: text, title: text, path: z.tuple([text, text]) }),
-});
+const serviceOverview = z
+  .strictObject({
+    label: paragraph('Descrição da ilustração para leitores de tela'),
+    site: z
+      .strictObject({
+        label: line('Rótulo'),
+        title: lines('Título'),
+        copy: line('Texto'),
+        pages: z
+          .array(z.strictObject({ name: line('Nome'), caption: line('Legenda') }).meta({ title: 'Página' }))
+          .length(3)
+          .meta({ title: 'Páginas' }),
+      })
+      .meta({ title: 'Painel do site' }),
+    local: z
+      .strictObject({ label: line('Rótulo'), town: line('Cidade'), region: line('Região'), meta: line('Linha de apoio') })
+      .meta({ title: 'Painel de presença local' }),
+    contact: z
+      .strictObject({
+        label: line('Rótulo'),
+        title: lines('Título'),
+        path: z.tuple([line('Origem'), line('Destino')]).meta({ title: 'Caminho' }),
+      })
+      .meta({ title: 'Painel de contato' }),
+  })
+  .meta({ title: 'Visão geral do serviço' });
 
-const services = z.strictObject({
-  title: text,
-  description: text,
-  cards: z
-    .array(
-      z.strictObject({
-        id: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
-        kind: z.enum(['site', 'local', 'integrations', 'support']),
-        title: text,
-        copy: text,
-        deliverablesLabel: text,
-        deliverables: z.array(text).min(1),
-      }),
-    )
-    .min(1),
-  products: z.strictObject({ label: text, status: text }),
-});
+const services = z
+  .strictObject({
+    title: line('Título'),
+    description: paragraph('Descrição'),
+    cards: z
+      .array(
+        z
+          .strictObject({
+            id: z
+              .string()
+              .regex(/^[a-z0-9]+(-[a-z0-9]+)*$/)
+              .meta({ title: 'Âncora', description: 'Minúsculas, números e hífens; vira o endereço #âncora do cartão.' }),
+            kind: z.enum(['site', 'local', 'integrations', 'support']).meta({ title: 'Ícone e estilo' }),
+            title: line('Título'),
+            copy: paragraph('Texto'),
+            deliverablesLabel: line('Descrição da lista para leitores de tela'),
+            deliverables: z.array(line('Entrega')).min(1).meta({ title: 'Entregas' }),
+          })
+          .meta({ title: 'Cartão' }),
+      )
+      .min(1)
+      .meta({ title: 'Cartões' }),
+    products: z.strictObject({ label: line('Rótulo'), status: line('Situação') }).meta({ title: 'Produtos próprios' }),
+  })
+  .meta({ title: 'Serviços' });
 
-const benefits = z.strictObject({
-  eyebrow: text,
-  title: text,
-  items: z.array(z.strictObject({ title: text, copy: text })).min(1),
-});
+const benefits = z
+  .strictObject({
+    eyebrow: line('Marcador'),
+    title: paragraph('Título'),
+    items: z
+      .array(z.strictObject({ title: line('Título'), copy: paragraph('Texto') }).meta({ title: 'Benefício' }))
+      .min(1)
+      .meta({ title: 'Benefícios' }),
+  })
+  .meta({ title: 'Benefícios' });
 
-const cymhCase = z.strictObject({
-  eyebrow: text,
-  title: text,
-  meta: text,
-  description: text,
-  resultsTitle: text,
-  results: z.array(text).min(1),
-  disclaimer: text,
-  linkLabel: text,
-  shots: z.strictObject({ desktopAlt: text, servicesAlt: text, mobileAlt: text }),
-});
+const cymhCase = z
+  .strictObject({
+    eyebrow: line('Marcador'),
+    title: line('Título'),
+    meta: line('Linha de apoio'),
+    description: paragraph('Descrição'),
+    resultsTitle: line('Título dos resultados'),
+    results: z.array(paragraph('Resultado')).min(1).meta({ title: 'Resultados' }),
+    disclaimer: paragraph('Ressalva'),
+    linkLabel: line('Texto do link para o site'),
+    shots: z
+      .strictObject({
+        desktopAlt: paragraph('Texto alternativo da página inicial'),
+        servicesAlt: paragraph('Texto alternativo da página de serviços'),
+        mobileAlt: paragraph('Texto alternativo da versão no celular'),
+      })
+      .meta({ title: 'Capturas' }),
+  })
+  .meta({ title: 'Caso CYMH' });
 
-const processSteps = z.strictObject({
-  eyebrow: text,
-  title: text,
-  steps: z.array(z.strictObject({ title: text, copy: text })).min(1),
-});
+const processSteps = z
+  .strictObject({
+    eyebrow: line('Marcador'),
+    title: paragraph('Título'),
+    steps: z
+      .array(z.strictObject({ title: line('Título'), copy: paragraph('Texto') }).meta({ title: 'Etapa' }))
+      .min(1)
+      .meta({ title: 'Etapas' }),
+  })
+  .meta({ title: 'Como funciona' });
 
-const about = z.strictObject({
-  eyebrow: text,
-  title: text,
-  description: text,
-  note: text,
-  facts: z.array(z.strictObject({ term: text, value: text })),
-  photoAlt: text,
-});
+const about = z
+  .strictObject({
+    eyebrow: line('Marcador'),
+    title: line('Título'),
+    description: paragraph('Descrição'),
+    note: paragraph('Nota'),
+    facts: z
+      .array(z.strictObject({ term: line('Termo'), value: line('Valor') }).meta({ title: 'Fato' }))
+      .meta({ title: 'Fatos' }),
+    photoAlt: paragraph('Texto alternativo da foto'),
+  })
+  .meta({ title: 'Sobre' });
 
-const faq = z.strictObject({
-  title: text,
-  description: text,
-  questions: z.array(z.strictObject({ question: text, answer: text })).min(1),
-});
+const faq = z
+  .strictObject({
+    title: line('Título'),
+    description: line('Descrição'),
+    questions: z
+      .array(z.strictObject({ question: line('Pergunta'), answer: paragraph('Resposta') }).meta({ title: 'Pergunta' }))
+      .min(1)
+      .meta({ title: 'Perguntas' }),
+  })
+  .meta({ title: 'Dúvidas' });
 
-const contact = z.strictObject({ title: text, whatsappLabel: text, emailLabel: text });
+const contact = z
+  .strictObject({
+    title: line('Título'),
+    whatsappLabel: line('Texto do botão de WhatsApp'),
+    emailLabel: line('Texto antes do e-mail'),
+  })
+  .meta({ title: 'Contato' });
 
 export const schemas = {
   hero,
