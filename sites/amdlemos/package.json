@@ -13,6 +13,7 @@
     "check": "astro check"
   },
   "dependencies": {
+    "@amdlemos/blocos": "^0.1.0",
     "astro": "7.3.5"
   },
   "devDependencies": {
