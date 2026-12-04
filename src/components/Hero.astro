@@ -1,79 +1,67 @@
+---
+import heroSource from './Hero.astro?raw';
+import cymhDesktop from '../assets/cymh/home-desktop.webp';
+import cymhMobile from '../assets/cymh/home-mobile.webp';
+
+// A janela de código mostra o trecho real deste arquivo, da introdução até as ações,
+// com os números de linha do arquivo. O trecho é lido no build e acompanha qualquer edição.
+const sourceLines = heroSource.split('\n');
+const markupStart = sourceLines.indexOf('---', 1) + 1;
+const introIndex = sourceLines.findIndex((line, index) => index >= markupStart && line.trim().startsWith('<div class="hero__intro">'));
+const lastLinkIndex = sourceLines.findIndex((line, index) => index > introIndex && line.includes('hero__link-2'));
+const excerpt = sourceLines.slice(introIndex, lastLinkIndex + 3);
+const indent = excerpt[0].length - excerpt[0].trimStart().length;
+
+const escapeHtml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const highlightTag = (tag: string) => {
+  const match = tag.match(/^(<\/?[\w-]+)([^>]*?)(\/?>)$/);
+  if (!match) return escapeHtml(tag);
+  const [, open, attributes, close] = match;
+  const values = escapeHtml(attributes).replace(/"[^"]*"/g, (value) => `<span class="hero__code-string">${value}</span>`);
+  return `<span class="hero__code-tag">${escapeHtml(open)}</span>${values}<span class="hero__code-tag">${escapeHtml(close)}</span>`;
+};
+const highlight = (line: string) =>
+  line
+    .split(/(<[^>]+>)/g)
+    .map((part) => {
+      if (part.startsWith('<')) return highlightTag(part);
+      return part.trim() ? `<span class="hero__code-text">${escapeHtml(part)}</span>` : part;
+    })
+    .join('');
+
+const codeLines = excerpt.map((line, index) => ({
+  number: introIndex + index + 1,
+  html: highlight(line.slice(indent)),
+  current: line.trimStart().startsWith('<h1'),
+}));
+---
 <section aria-labelledby="hero-title" class="hero__section">
   <div class="hero__layout">
     <div class="hero__intro">
-      <div class="hero__meta">
-        <p class="hero__eyebrow"><span class="hero__mark" aria-hidden="true"></span>Criação de sites</p>
-      </div>
+      <p class="hero__eyebrow"><span class="hero__mark" aria-hidden="true"></span>Sites e sistemas · Maringá · PR</p>
       <h1 id="hero-title" class="hero__title">Um site à altura do seu trabalho.</h1>
-      <div class="hero__details">
-        <p class="hero__description">Sites institucionais para empresas de Maringá e região, feitos para apresentar seu negócio, apoiar sua presença nas buscas e facilitar o contato.</p>
-        <div class="hero__actions">
-          <a href="#contato" class="hero__link">Conversar sobre meu site</a>
-          <a href="#caso" class="hero__link-2">Ver um caso real</a>
-        </div>
+      <p class="hero__description">Sites institucionais para empresas de Maringá e região, feitos para apresentar seu negócio, apoiar sua presença nas buscas e facilitar o contato.</p>
+      <div class="hero__actions">
+        <a href="#contato" class="hero__link">Conversar sobre meu site</a>
+        <a href="#caso" class="hero__link-2">Ver um caso real</a>
       </div>
     </div>
     <div class="hero__art">
-    <svg class="hero__graphic" viewBox="0 0 600 520" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true" focusable="false">
-      <!-- Placa grafite: página que sobe pela direita, com canto dobrado e escapando do quadro -->
-      <path d="M360 -14H618V440H300V46Z" fill="var(--color-ink)" />
-      <path d="M300 46H360V-14Z" fill="var(--color-dark-line)" />
-      <rect x="410" y="70" width="176" height="22" rx="4" fill="var(--color-dark-text)" />
-      <rect x="410" y="102" width="112" height="22" rx="4" fill="var(--color-dark-text)" />
-      <rect x="532" y="102" width="22" height="22" fill="var(--color-accent-light)" />
-      <g fill="#3A3E42"><rect x="410" y="150" width="176" height="7" rx="3.5" /><rect x="410" y="166" width="150" height="7" rx="3.5" /><rect x="410" y="182" width="110" height="7" rx="3.5" /></g>
-      <g fill="#1B1E20" stroke="var(--color-dark-line)"><rect x="410.5" y="222.5" width="84" height="84" /><rect x="506.5" y="222.5" width="84" height="84" /></g>
-      <path d="M411 306V280L440 258L462 280L478 268L494 284V306Z" fill="var(--color-dark-line)" />
-      <rect x="522" y="238" width="52" height="7" rx="3.5" fill="var(--color-dark-muted)" />
-      <rect x="522" y="252" width="36" height="5" rx="2.5" fill="#3A3E42" />
-      <g stroke="var(--color-dark-line)"><path d="M410 336H586M410 360H586M410 384H586" /></g>
-      <g fill="none" stroke="var(--color-dark-muted)"><rect x="410.5" y="343.5" width="9" height="9" /><rect x="410.5" y="367.5" width="9" height="9" /><rect x="410.5" y="391.5" width="9" height="9" /></g>
-      <g fill="var(--color-dark-muted)" opacity="0.55"><rect x="430" y="345" width="70" height="5" rx="2.5" /><rect x="430" y="369" width="92" height="5" rx="2.5" /><rect x="430" y="393" width="54" height="5" rx="2.5" /></g>
-
-      <!-- Folha de apresentação, grande, na base à esquerda -->
-      <rect x="46.5" y="254.5" width="330" height="250" rx="4" fill="var(--color-surface)" stroke="var(--color-line)" />
-      <rect x="60.5" y="240.5" width="330" height="250" rx="4" fill="var(--color-white)" stroke="var(--color-line)" />
-      <rect x="61" y="241" width="329" height="96" fill="var(--color-surface)" />
-      <path d="M61 337V300L112 262L150 300L178 280L226 322L250 304L298 337Z" fill="var(--color-map-line)" />
-      <path d="M61 337L132 296L190 337Z" fill="var(--color-map-road)" />
-      <rect x="342" y="262" width="16" height="16" fill="var(--color-accent)" />
-      <rect x="84" y="358" width="196" height="14" rx="3" fill="var(--color-ink)" />
-      <rect x="84" y="380" width="130" height="14" rx="3" fill="var(--color-ink)" />
-      <g fill="var(--color-map-line)"><rect x="84" y="406" width="200" height="5" rx="2.5" /><rect x="84" y="418" width="150" height="5" rx="2.5" /></g>
-      <rect x="84" y="442" width="108" height="30" rx="3" fill="var(--color-accent)" />
-      <rect x="96" y="454" width="44" height="6" rx="3" fill="var(--color-white)" />
-      <path d="M158 457H176M171 451L177 457L171 463" stroke="var(--color-white)" stroke-width="1.75" />
-
-      <!-- Busca: campo e resultado flutuando entre a folha e a placa -->
-      <rect x="134.5" y="152.5" width="244" height="76" rx="4" fill="var(--color-white)" stroke="var(--color-line)" />
-      <path d="M135 190H378" stroke="var(--color-line)" />
-      <rect x="152" y="165" width="14" height="14" fill="var(--color-surface)" stroke="var(--color-map-line)" />
-      <rect x="176" y="168" width="110" height="7" rx="3.5" fill="var(--color-ink)" />
-      <rect x="152" y="203" width="14" height="14" fill="var(--color-accent)" />
-      <rect x="176" y="206" width="132" height="7" rx="3.5" fill="var(--color-ink)" />
-      <rect x="120.5" y="96.5" width="270" height="44" rx="22" fill="var(--color-paper)" stroke="var(--color-ink)" stroke-width="1.5" />
-      <rect x="144" y="112" width="12" height="12" fill="var(--color-accent)" />
-      <rect x="168" y="115" width="120" height="6" rx="3" fill="var(--color-muted)" />
-      <rect x="352" y="107" width="22" height="22" rx="11" fill="var(--color-ink)" />
-
-      <!-- Contato direto: peça escura que atravessa folha, placa e papel -->
-      <rect x="330" y="400" width="236" height="58" rx="6" fill="var(--color-ink)" stroke="var(--color-paper)" stroke-width="4" />
-      <rect x="352" y="422" width="14" height="14" fill="var(--color-accent-light)" />
-      <rect x="378" y="419" width="72" height="8" rx="4" fill="var(--color-dark-text)" />
-      <rect x="378" y="433" width="48" height="5" rx="2.5" fill="var(--color-dark-muted)" />
-      <path d="M520 429H544M538 423L544 429L538 435" stroke="var(--color-accent-light)" stroke-width="1.75" />
-
-      <g class="hero__graphic-detail" stroke="var(--color-map-road)"><path d="M40 60H56M48 52V68M560 490H576M568 482V498M232 40H246M239 33V47" /></g>
-    </svg>
+      <div class="hero__code" aria-hidden="true">
+        <p class="hero__code-file">src/components/Hero.astro</p>
+        <ol class="hero__code-lines">
+          {codeLines.map((line) => (
+            <li class:list={['hero__code-line', { 'hero__code-line--current': line.current }]}><span class="hero__code-number">{line.number}</span><code set:html={line.html} /></li>
+          ))}
+        </ol>
+      </div>
+      <figure class="hero__shot">
+        <div class="hero__shot-bar" aria-hidden="true"><span class="hero__shot-dot"></span><span class="hero__shot-dot"></span><span class="hero__shot-dot"></span><span class="hero__shot-name">CYMH Corretora de Seguros</span></div>
+        <img src={cymhDesktop.src} width={cymhDesktop.width} height={cymhDesktop.height} alt="Página inicial do site da CYMH Corretora de Seguros, feito pela AMDLEMOS." decoding="async" />
+      </figure>
+      <div class="hero__phone">
+        <img src={cymhMobile.src} width={cymhMobile.width} height={cymhMobile.height} alt="O mesmo site da CYMH no celular." decoding="async" />
+      </div>
     </div>
   </div>
-  <p class="hero__location">Maringá · PR</p>
 </section>
-
-<style>
-.hero__art { min-width: 0; }
-.hero__art .hero__graphic { mask-image: none; overflow: visible; }
-@media (max-width: 47.999rem) {
-  .hero__art .hero__graphic { height: clamp(200px, 62vw, 280px); }
-}
-</style>
