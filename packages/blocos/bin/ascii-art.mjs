@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Gera uma arte em caracteres para src/components/ascii a partir de uma foto.
- * Rode `npm run ascii-art -- --help` para ver as opções.
+ * Gera uma arte em caracteres para os componentes ascii de @amdlemos/blocos a partir de uma foto.
+ * Rode `npx ascii-art --help` para ver as opções.
  */
 import { writeFile } from 'node:fs/promises';
 import { basename, extname } from 'node:path';
@@ -13,7 +13,7 @@ const CELL_H = 1.1;
 // Inclinação de / e \ dentro da célula; o contorno usa o glifo de ângulo mais próximo.
 const SLASH = (Math.atan2(CELL_H, CELL_W) * 180) / Math.PI;
 
-const USAGE = `Uso: npm run ascii-art -- <foto> [opções]
+const USAGE = `Uso: npx ascii-art <foto> [opções]
 
 Assunto
   --crop x,y,w,h        recorte em pixels da foto
@@ -34,7 +34,7 @@ Desenho
 
 Saída
   --name nome           constante exportada (padrão: nome da foto)
-  --out arquivo.ts      grava a arte, por exemplo src/components/ascii/arts/nome.ts
+  --out arquivo.ts      grava a arte, por exemplo src/arts/nome.ts
   --preview arquivo.html  grava uma prévia para abrir no navegador
   --size N              tamanho da fonte na prévia, em px (padrão 6)
 `;
@@ -302,10 +302,10 @@ if (values.edges) command.push('--edges');
 for (const value of values.accent) keep('accent', value);
 keep('name', name);
 
-const ts = `import type { AsciiArt } from '../art';
+const ts = `import type { AsciiArt } from '@amdlemos/blocos/ascii/art';
 
-// Gerada com scripts/ascii-art.mjs a partir de ${basename(file)}; ${rowsText.length} linhas × ${width} colunas.
-// npm run ascii-art -- ${command.join(' ')}
+// Gerada com ascii-art (@amdlemos/blocos) a partir de ${basename(file)}; ${rowsText.length} linhas × ${width} colunas.
+// npx ascii-art ${command.join(' ')}
 export const ${name}: AsciiArt = {
   rows: String.raw\`
 ${rowsText.join('\n')}

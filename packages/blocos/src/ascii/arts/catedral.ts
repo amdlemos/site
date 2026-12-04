@@ -1,4 +1,4 @@
-import type { AsciiArt } from '../art';
+import type { AsciiArt } from '@amdlemos/blocos/ascii/art';
 
 // Catedral de Maringá: cruz, cone com o texto do H1, anel perfurado e a coroa de pregas com treliça.
 // Geometria medida numa foto própria de 2014 e simetrizada no eixo da torre; 34 linhas × 38 colunas.
