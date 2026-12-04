@@ -18,8 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      PAGES_SITE: https://amdlemos.github.io
-      PAGES_BASE: /site/
+      PAGES_SITE: https://amdlemos.com
+      PAGES_BASE: /
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
