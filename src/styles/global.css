@@ -24,6 +24,17 @@
   --color-dark-line: #2A2D30;
   --font-sans: 'Instrument Sans', system-ui, sans-serif;
   --font-code: ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace;
+  /* Tema dos componentes de src/components/ascii, que funcionam sem estas variáveis em outros projetos. */
+  --ascii-bg: var(--color-ink);
+  --ascii-grid: var(--color-dark-line);
+  --ascii-line: var(--color-muted);
+  --ascii-muted: var(--color-dark-muted);
+  --ascii-tone-1: var(--color-dark-text);
+  --ascii-tone-2: var(--color-dark-muted);
+  --ascii-tone-3: var(--color-muted);
+  --ascii-accent: var(--color-accent-light);
+  --ascii-font: var(--font-code);
+  --ascii-gutter: var(--gutter);
   --font-hero: clamp(42px, 6.4vw, 92px);
   --font-section: clamp(30px, 3.4vw, 46px);
   --content-width: 1240px;

@@ -8,7 +8,8 @@ import Services from '../components/Services.astro';
 import CymhCase from '../components/CymhCase.astro';
 import Process from '../components/Process.astro';
 import About from '../components/About.astro';
-import CathedralDivider from '../components/CathedralDivider.astro';
+import AsciiDivider from '../components/ascii/AsciiDivider.astro';
+import { catedral } from '../components/ascii/arts/catedral';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -23,7 +24,7 @@ import SiteFooter from '../components/SiteFooter.astro';
     <CymhCase />
     <Process />
     <About />
-    <CathedralDivider />
+    <AsciiDivider art={catedral} size={6}labels={['</section>', '<section id="duvidas">']} captions={['Maringá · PR', '23°25′ S · 51°56′ O']} />
     <Faq />
     <Contact />
   </main>
