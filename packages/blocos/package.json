@@ -17,20 +17,24 @@
   "exports": {
     "./ascii/AsciiArt": "./src/ascii/AsciiArt.tsx",
     "./ascii/AsciiDivider": "./src/ascii/AsciiDivider.tsx",
+    "./ascii/AsciiDividerBlock": "./src/ascii/AsciiDividerBlock.tsx",
     "./ascii/art": "./src/ascii/art.ts",
     "./ascii/arts/*": "./src/ascii/arts/*.ts",
     "./ascii/block": "./src/ascii/block.ts",
     "./blocks": "./src/blocks/blocks.ts",
     "./blocks/Blocks.astro": "./src/blocks/Blocks.astro",
+    "./blocks/editing": "./src/blocks/editing.ts",
     "./editor": "./src/editor/integration.ts",
-    "./editor/client": "./src/editor/client.ts",
-    "./editor/editor.css": "./src/editor/editor.css"
+    "./editor/client": "./src/editor/client.tsx"
   },
   "bin": {
     "ascii-art": "./bin/ascii-art.mjs"
   },
   "scripts": {
     "check": "tsc -p ."
+  },
+  "dependencies": {
+    "@puckeditor/core": "^0.24.2"
   },
   "peerDependencies": {
     "astro": "^7.0.0",

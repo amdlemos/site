@@ -6,7 +6,7 @@ import Benefits from '../components/Benefits';
 import CymhCase from '../components/CymhCase';
 import Process from '../components/Process';
 import About from '../components/About';
-import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider';
+import AsciiDividerBlock from '@amdlemos/blocos/ascii/AsciiDividerBlock';
 import Faq from '../components/Faq';
 import Contact from '../components/Contact';
 import type { schemas } from './schemas';
@@ -20,7 +20,7 @@ export const components: BlockComponents<typeof schemas> = {
   'cymh-case': CymhCase,
   process: Process,
   about: About,
-  'ascii-divider': AsciiDivider,
+  'ascii-divider': AsciiDividerBlock,
   faq: Faq,
   contact: Contact,
 };

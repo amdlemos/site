@@ -5,17 +5,22 @@ import { asciiDividerProps } from '@amdlemos/blocos/ascii/block';
 /**
  * Props editáveis de cada tipo de bloco do site. Sem componentes: o content.config.ts importa este
  * arquivo para validar as páginas. O componente de cada tipo fica em components.ts. Cada bloco e
- * cada campo levam o rótulo que o editor mostra (title); multiline pede caixa de texto.
+ * cada campo levam o rótulo que o editor mostra (title); multiline pede caixa de texto, e inline
+ * deixa editar o texto na própria prévia do editor.
  */
 
-/** Texto obrigatório de uma linha. */
-const line = (title: string) => z.string().min(1).meta({ title });
-/** Texto obrigatório longo, editado em caixa de texto. */
-const paragraph = (title: string) => z.string().min(1).meta({ title, multiline: true });
+/** Texto visível de uma linha, editável na própria prévia. */
+const line = (title: string) => z.string().min(1).meta({ title, inline: true });
+/** Texto visível longo: caixa de texto no painel e edição na própria prévia. */
+const paragraph = (title: string) => z.string().min(1).meta({ title, multiline: true, inline: true });
 /** Título em que cada linha do campo vira uma linha na página (\n no JSON). */
 const lines = (title: string) =>
-  z.string().min(1).meta({ title, multiline: true, description: 'Cada linha do campo vira uma linha do título.' });
-const link = (title: string) => z.strictObject({ label: line('Texto'), href: line('Destino') }).meta({ title });
+  z.string().min(1).meta({ title, multiline: true, inline: true, description: 'Cada linha do campo vira uma linha do título.' });
+/** Texto que não aparece na página (destino de link, texto alternativo, rótulo para leitores de tela): só no painel. */
+const hidden = (title: string) => z.string().min(1).meta({ title });
+/** Texto longo que não aparece na página, editado em caixa de texto no painel. */
+const hiddenParagraph = (title: string) => z.string().min(1).meta({ title, multiline: true });
+const link = (title: string) => z.strictObject({ label: line('Texto'), href: hidden('Destino') }).meta({ title });
 
 const hero = z
   .strictObject({
@@ -27,8 +32,8 @@ const hero = z
     showcase: z
       .strictObject({
         name: line('Nome do site na barra'),
-        desktopAlt: paragraph('Texto alternativo da captura no computador'),
-        mobileAlt: paragraph('Texto alternativo da captura no celular'),
+        desktopAlt: hiddenParagraph('Texto alternativo da captura no computador'),
+        mobileAlt: hiddenParagraph('Texto alternativo da captura no celular'),
       })
       .meta({ title: 'Vitrine' }),
   })
@@ -36,7 +41,7 @@ const hero = z
 
 const serviceOverview = z
   .strictObject({
-    label: paragraph('Descrição da ilustração para leitores de tela'),
+    label: hiddenParagraph('Descrição da ilustração para leitores de tela'),
     site: z
       .strictObject({
         label: line('Rótulo'),
@@ -76,7 +81,7 @@ const services = z
             kind: z.enum(['site', 'local', 'integrations', 'support']).meta({ title: 'Ícone e estilo' }),
             title: line('Título'),
             copy: paragraph('Texto'),
-            deliverablesLabel: line('Descrição da lista para leitores de tela'),
+            deliverablesLabel: hidden('Descrição da lista para leitores de tela'),
             deliverables: z.array(line('Entrega')).min(1).meta({ title: 'Entregas' }),
           })
           .meta({ title: 'Cartão' }),
@@ -110,9 +115,9 @@ const cymhCase = z
     linkLabel: line('Texto do link para o site'),
     shots: z
       .strictObject({
-        desktopAlt: paragraph('Texto alternativo da página inicial'),
-        servicesAlt: paragraph('Texto alternativo da página de serviços'),
-        mobileAlt: paragraph('Texto alternativo da versão no celular'),
+        desktopAlt: hiddenParagraph('Texto alternativo da página inicial'),
+        servicesAlt: hiddenParagraph('Texto alternativo da página de serviços'),
+        mobileAlt: hiddenParagraph('Texto alternativo da versão no celular'),
       })
       .meta({ title: 'Capturas' }),
   })
@@ -138,7 +143,7 @@ const about = z
     facts: z
       .array(z.strictObject({ term: line('Termo'), value: line('Valor') }).meta({ title: 'Fato' }))
       .meta({ title: 'Fatos' }),
-    photoAlt: paragraph('Texto alternativo da foto'),
+    photoAlt: hiddenParagraph('Texto alternativo da foto'),
   })
   .meta({ title: 'Sobre' });
 

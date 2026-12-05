@@ -23,7 +23,7 @@ Uma página é uma lista ordenada de blocos `{ "type": ..., "props": ... }`. O p
 - `@amdlemos/blocos/blocks`: `pageSchema(schemas)` monta o schema de uma página a partir do schema zod (`astro/zod`) das props de cada tipo de bloco. Tipo desconhecido, prop inválida ou chave a mais param o build citando o campo, como `blocks.3.props.title`. `BlockComponents<typeof schemas>` tipa o mapa de componentes React: o `astro check` acusa tipo sem componente e props que não servem ao componente.
 - `@amdlemos/blocos/blocks/Blocks.astro` desenha os blocos de uma página, na ordem, com o componente de cada tipo, como HTML estático (`renderToStaticMarkup`). O CSS que um componente importa entra na página pelo Astro. O React põe um `<link rel="preload">` antes de cada imagem sem `loading="lazy"`; o `Blocks.astro` tira esses links.
 
-Guarde os schemas num módulo sem componentes, porque o `content.config.ts` o importa, e ligue os componentes noutro. Use `z.strictObject` nas props, para que uma chave errada no JSON pare o build em vez de sumir.
+Guarde os schemas num módulo sem componentes, porque o `content.config.ts` o importa, e ligue os componentes noutro. Use `z.strictObject` nas props, para que uma chave errada no JSON pare o build em vez de sumir. Rode `astro dev` e `astro build` com `--force`: o Astro só revalida as páginas em cache quando o `content.config.ts` muda, e uma mudança nos schemas passaria despercebida no build local. No `dev`, o `--force` também substitui um servidor do site que já esteja no ar.
 
 Cada componente é uma função React que recebe as props do bloco. Ele só roda no build: estado, efeitos e eventos não chegam à página.
 
@@ -42,11 +42,11 @@ export const schemas = {
 ```ts
 // src/blocks/components.ts
 import type { BlockComponents } from '@amdlemos/blocos/blocks';
-import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider';
+import AsciiDividerBlock from '@amdlemos/blocos/ascii/AsciiDividerBlock';
 import Hero from '../components/Hero';
 import type { schemas } from './schemas';
 
-export const components: BlockComponents<typeof schemas> = { hero: Hero, 'ascii-divider': AsciiDivider };
+export const components: BlockComponents<typeof schemas> = { hero: Hero, 'ascii-divider': AsciiDividerBlock };
 ```
 
 ```ts
@@ -76,9 +76,9 @@ const page = await getEntry('pages', 'home');
 {page && <Blocks components={components} blocks={page.data.blocks} />}
 ```
 
-## Editor local
+## Editor
 
-`@amdlemos/blocos/editor` é uma integração Astro que abre, no servidor de desenvolvimento, um editor das páginas em `/_blocos/`. Ele lista os blocos de cada página, permite incluir, remover, reordenar e editar as props em formulários gerados dos schemas, valida ao salvar com o mesmo `pageSchema` da coleção e grava o JSON da página, com a prévia do site ao lado. Nada do editor entra no build.
+`@amdlemos/blocos/editor` é uma integração Astro que abre, no servidor de desenvolvimento, o editor das páginas em `/_blocos/`, feito com o [Puck](https://puckeditor.com). A prévia desenha os blocos com os componentes e o CSS do próprio site; o texto visível é editado ali mesmo, e os demais campos no painel. Blocos entram pela lista e podem ser arrastados, duplicados e excluídos. Publicar valida com o mesmo `pageSchema` da coleção e grava o JSON da página; antes disso, nada é gravado. Nada do editor entra no build, e o site não precisa da integração `@astrojs/react`.
 
 ```ts
 // astro.config.ts
@@ -90,9 +90,11 @@ export default defineConfig({
 });
 ```
 
-- Opções: `schemas`, o módulo que exporta `schemas` (padrão `/src/blocks/schemas.ts`), e `pages`, a pasta das páginas (padrão `src/content/pages`). Cada `<id>.json` da pasta, com id em minúsculas, números e hífens, vira uma página do editor; a prévia abre `/` para `home` e `/<id>/` para as demais.
-- Os formulários saem do JSON Schema que o zod gera das props. Dê a cada bloco e a cada campo um rótulo com `.meta({ title: '...' })`; `multiline: true` troca o campo por uma caixa de texto, e `description` aparece como dica abaixo dele. Sem `title`, o editor mostra o nome da chave.
-- Salvar grava o JSON de entrada, formatado com `JSON.stringify(página, null, 2)`, nunca a saída das transformações: a arte do separador continua gravada pelo nome. Erros de validação voltam com o caminho e aparecem junto do campo.
+- Opções: `schemas`, o módulo que exporta `schemas` (padrão `/src/blocks/schemas.ts`); `components`, o que exporta `components` (padrão `/src/blocks/components.ts`); `styles`, as folhas de estilo globais do site, aplicadas só à prévia (padrão `['/src/styles/global.css']`); e `pages`, a pasta das páginas (padrão `src/content/pages`). Cada `<id>.json` da pasta, com id em minúsculas, números e hífens, é uma página do editor: abra `/_blocos/?pagina=<id>` ou troque no cabeçalho; sem `pagina`, abre `home`.
+- Os campos saem do JSON Schema que o zod gera das props. Dê a cada bloco e a cada campo um rótulo com `.meta({ title: '...' })`. `multiline: true` pede caixa de texto, `description` vira a dica do rótulo e `inline: true` deixa editar o texto na própria prévia. Sem `title`, o editor mostra o nome da chave.
+- Marque com `inline` só texto que aparece na página. Na prévia, o componente recebe um elemento editável no lugar desse texto, o que quebraria um atributo (`alt`, `href`, `aria-label`) ou uma conta. Quem precisa do texto o lê de `useBlockEditing()`, de `@amdlemos/blocos/blocks/editing`: no editor, o hook devolve as props como estão no JSON; fora dele, `null`. O mesmo hook ajusta o bloco à edição, como deixar um `<details>` aberto.
+- As props do JSON são as props do componente: os schemas dos blocos não usam `.transform`, porque a prévia roda no navegador, sem o zod. Uma conversão, como a do nome da arte no desenho, fica no componente.
+- Publicar grava a página formatada com `JSON.stringify(página, null, 2)`. Erros de validação aparecem no cabeçalho, com o caminho em rótulos. Logo depois de publicar, o editor dispensa a recarga que o Astro manda às páginas abertas.
 - A API só aceita gravação em JSON vinda da própria origem do servidor de desenvolvimento.
 - O editor grava direto no arquivo; o JSON é revisado e versionado como qualquer outra mudança.
 
@@ -110,7 +112,7 @@ import { catedral } from '@amdlemos/blocos/ascii/arts/catedral';
 - Os componentes são React: use-os como bloco de página ou dentro de outro componente React. Um template `.astro` só os desenha com a integração `@astrojs/react`.
 - `AsciiDivider` é uma faixa decorativa com a arte no centro, rótulos dos dois lados da base e legendas abaixo da linha. Props: `art`, `size` (px da fonte, padrão 6, 15% menor no celular), `labels` e `captions` (pares de texto, opcionais).
 - `AsciiArt` desenha só a arte. Props: `art`, `size` e `label`; com `label` vira imagem acessível, sem ele é decorativa.
-- Como bloco de página, use `asciiDividerProps`, de `@amdlemos/blocos/ascii/block`, com o componente `AsciiDivider`. No JSON a arte vem pelo nome (`"art": "catedral"`), e o schema a troca pelo desenho; as demais props são `size`, `labels` e `captions`.
+- Como bloco de página, use `asciiDividerProps`, de `@amdlemos/blocos/ascii/block`, com o componente `AsciiDividerBlock`, de `@amdlemos/blocos/ascii/AsciiDividerBlock`. No JSON a arte vem pelo nome (`"art": "catedral"`), e o componente a troca pelo desenho; as demais props são `size`, `labels` e `captions`, e rótulos e legendas são editáveis na própria prévia.
 - Uma arte (tipo `AsciiArt` de `@amdlemos/blocos/ascii/art`) tem `rows`, o desenho, e `tones`, o mapa de tons na mesma forma: 1 claro, 2 médio, 3 escuro, `a` destaque. As duas aceitam `String.raw` e são validadas no build. Artes prontas ficam em `@amdlemos/blocos/ascii/arts/<nome>`; hoje há `catedral`.
 
 ### Tema

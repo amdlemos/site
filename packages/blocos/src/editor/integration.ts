@@ -1,29 +1,36 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import type { AstroIntegration } from 'astro';
-import type { ViteDevServer } from 'vite';
+import type { Plugin, ViteDevServer } from 'vite';
 import type { BlockSchemas, pageSchema } from '../blocks/blocks';
 
 export interface BlocksEditorOptions {
   /** Módulo que exporta `schemas`, como o Vite o resolve a partir da raiz do site. */
   schemas?: string;
+  /** Módulo que exporta `components`, o mapa de componentes React dos blocos. */
+  components?: string;
+  /** Folhas de estilo globais do site, aplicadas só à prévia do editor. */
+  styles?: string[];
   /** Pasta das páginas JSON, relativa à raiz do site. */
   pages?: string;
 }
 
 const PAGE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const MAX_BODY = 1_000_000;
+const SITE_MODULE = 'virtual:@amdlemos/blocos/editor/site';
 
 /**
- * Editor de páginas por blocos, só no servidor de desenvolvimento. /_blocos/ abre a interface, e
- * /_blocos/api/pages lista, lê e grava os JSON da pasta de páginas, validados pelos schemas do site.
- * Schemas e zod são carregados pelo Vite do site, o mesmo que valida a coleção. Nada entra no build.
+ * Editor de páginas por blocos, só no servidor de desenvolvimento. /_blocos/ abre o editor Puck, que
+ * desenha a prévia com os componentes e o CSS do site, e /_blocos/api/pages lista, lê e grava os JSON
+ * da pasta de páginas, validados pelos schemas do site. Schemas e zod são carregados pelo Vite do
+ * site, o mesmo que valida a coleção. Nada entra no build.
  */
 export default function blocksEditor(options: BlocksEditorOptions = {}): AstroIntegration {
   const schemasModule = options.schemas ?? '/src/blocks/schemas.ts';
+  const componentsModule = options.components ?? '/src/blocks/components.ts';
+  const styles = options.styles ?? ['/src/styles/global.css'];
   const pagesDir = (options.pages ?? 'src/content/pages').replace(/\/?$/, '/');
   let pagesUrl: URL;
-  let base = '/';
 
   const listPages = async () =>
     (await readdir(pagesUrl))
@@ -45,7 +52,7 @@ export default function blocksEditor(options: BlocksEditorOptions = {}): AstroIn
     const blocks = Object.fromEntries(
       Object.entries(schemas).map(([type, schema]) => [type, z.toJSONSchema(schema, { io: 'input' })]),
     );
-    sendJson(res, 200, { id, preview: id === 'home' ? base : `${base}${id}/`, page, blocks });
+    sendJson(res, 200, { id, page, blocks });
   };
 
   const putPage = async (server: ViteDevServer, id: string, req: IncomingMessage, res: ServerResponse) => {
@@ -65,7 +72,7 @@ export default function blocksEditor(options: BlocksEditorOptions = {}): AstroIn
       const issues = result.error.issues.map((issue) => ({ path: issue.path.map(String), message: issue.message }));
       return sendJson(res, 422, { issues });
     }
-    // Grava a entrada validada, não a saída: transformações como a arte do separador ficam fora do JSON.
+    // Grava a página como chegou, já validada, sempre no mesmo formato.
     await writeFile(new URL(`${id}.json`, pagesUrl), `${JSON.stringify(page, null, 2)}\n`);
     sendJson(res, 200, { saved: id });
   };
@@ -83,12 +90,35 @@ export default function blocksEditor(options: BlocksEditorOptions = {}): AstroIn
     sendJson(res, 405, { error: 'Método não permitido.' });
   };
 
+  // Módulo virtual com os componentes e os estilos do site, que o cliente do editor importa.
+  const sitePlugin: Plugin = {
+    name: '@amdlemos/blocos/editor/site',
+    resolveId: (id) => (id === SITE_MODULE ? `\0${SITE_MODULE}` : undefined),
+    load: (id) => {
+      if (id !== `\0${SITE_MODULE}`) return undefined;
+      return [
+        `export { components } from ${JSON.stringify(componentsModule)};`,
+        ...styles.map((style, index) => `import style${index} from ${JSON.stringify(`${style}?url`)};`),
+        `export const styles = [${styles.map((_, index) => `style${index}`).join(', ')}];`,
+      ].join('\n');
+    },
+  };
+
   return {
     name: '@amdlemos/blocos/editor',
     hooks: {
+      'astro:config:setup': ({ command, updateConfig }) => {
+        if (command !== 'dev') return;
+        updateConfig({
+          vite: {
+            plugins: [sitePlugin],
+            // Sem isto o Vite só descobre o React e o Puck na primeira visita ao editor e recarrega a página.
+            optimizeDeps: { include: ['react', 'react/jsx-dev-runtime', 'react-dom', 'react-dom/client', '@puckeditor/core'] },
+          },
+        });
+      },
       'astro:config:done': ({ config }) => {
         pagesUrl = new URL(pagesDir, config.root);
-        base = config.base.replace(/\/?$/, '/');
       },
       'astro:server:setup': ({ server, logger }) => {
         server.middlewares.use('/_blocos', (req, res, next) => {
@@ -108,7 +138,7 @@ function shell() {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editor de blocos</title>
-<link rel="stylesheet" href="/@id/@amdlemos/blocos/editor/editor.css">
+<style>html, body { margin: 0; }</style>
 </head>
 <body>
 <div id="app"></div>
