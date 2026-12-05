@@ -1,14 +1,14 @@
 import type { BlockComponents } from '@amdlemos/blocos/blocks';
-import Hero from '../components/Hero.astro';
-import ServiceOverview from '../components/ServiceOverview.astro';
-import Services from '../components/Services.astro';
-import Benefits from '../components/Benefits.astro';
-import CymhCase from '../components/CymhCase.astro';
-import Process from '../components/Process.astro';
-import About from '../components/About.astro';
+import Hero from '../components/Hero';
+import ServiceOverview from '../components/ServiceOverview';
+import Services from '../components/Services';
+import Benefits from '../components/Benefits';
+import CymhCase from '../components/CymhCase';
+import Process from '../components/Process';
+import About from '../components/About';
 import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider';
-import Faq from '../components/Faq.astro';
-import Contact from '../components/Contact.astro';
+import Faq from '../components/Faq';
+import Contact from '../components/Contact';
 import type { schemas } from './schemas';
 
 /** Componente de cada tipo de bloco; o tipo confere que as props de cada schema servem ao componente. */
