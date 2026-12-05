@@ -17,6 +17,7 @@
   "exports": {
     "./ascii/AsciiArt": "./src/ascii/AsciiArt.tsx",
     "./ascii/AsciiDivider": "./src/ascii/AsciiDivider.tsx",
+    "./ascii/AsciiDividerBlock": "./src/ascii/AsciiDividerBlock.tsx",
     "./ascii/art": "./src/ascii/art.ts",
     "./ascii/arts/*": "./src/ascii/arts/*.ts",
     "./ascii/block": "./src/ascii/block.ts",
