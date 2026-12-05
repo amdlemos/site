@@ -6,7 +6,7 @@ import Benefits from '../components/Benefits.astro';
 import CymhCase from '../components/CymhCase.astro';
 import Process from '../components/Process.astro';
 import About from '../components/About.astro';
-import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider.astro';
+import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider';
 import Faq from '../components/Faq.astro';
 import Contact from '../components/Contact.astro';
 import type { schemas } from './schemas';

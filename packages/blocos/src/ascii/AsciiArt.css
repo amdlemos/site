@@ -1,0 +1,6 @@
+.ascii-art { width: max-content; font-family: var(--ascii-font, ui-monospace, 'SF Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace); font-size: calc(var(--ascii-size) * var(--ascii-scale, 1)); line-height: 1.1; letter-spacing: 0; font-variant-ligatures: none; user-select: none; }
+.ascii-art__row { display: block; white-space: pre; }
+.ascii-art__t1 { color: var(--ascii-tone-1, #F3F4F1); }
+.ascii-art__t2 { color: var(--ascii-tone-2, #9CA19A); }
+.ascii-art__t3 { color: var(--ascii-tone-3, #4A4F54); }
+.ascii-art__ta { color: var(--ascii-accent, #3FB58A); }

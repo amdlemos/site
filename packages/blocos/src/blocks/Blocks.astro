@@ -1,4 +1,6 @@
 ---
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type { PageBlock } from './blocks';
 
 interface Props {
@@ -13,5 +15,7 @@ const { components, blocks } = Astro.props;
 {blocks.map(({ type, props }) => {
   const Component = components[type];
   if (!Component) throw new Error(`Blocos: o tipo "${type}" não tem componente.`);
-  return <Component {...props} />;
+  // Componente .astro ainda não convertido, ou componente React, que vira HTML sem JavaScript.
+  if ('isAstroComponentFactory' in Component) return <Component {...props} />;
+  return <Fragment set:html={renderToStaticMarkup(createElement(Component, props))} />;
 })}

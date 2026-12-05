@@ -7,7 +7,7 @@ import { writeFile } from 'node:fs/promises';
 import { basename, extname } from 'node:path';
 import { parseArgs } from 'node:util';
 
-// Proporção da célula, igual à de AsciiArt.astro: glifo de 0,6 em, line-height 1,1.
+// Proporção da célula, igual à de AsciiArt.tsx: glifo de 0,6 em, line-height 1,1.
 const CELL_W = 0.6;
 const CELL_H = 1.1;
 // Inclinação de / e \ dentro da célula; o contorno usa o glifo de ângulo mais próximo.
