@@ -14,7 +14,7 @@
     "dev": "npm run dev -w sites/amdlemos",
     "build": "npm run build -w sites/amdlemos",
     "preview": "npm run preview -w sites/amdlemos",
-    "check": "npm run check -w sites/amdlemos",
+    "check": "npm run check -w packages/blocos && npm run check -w sites/amdlemos",
     "ascii-art": "ascii-art"
   }
 }

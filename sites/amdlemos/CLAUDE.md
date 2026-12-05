@@ -17,9 +17,10 @@ Static Astro site (`output: 'static'`, `trailingSlash: 'always'`), a single inst
 
 - The editorial text of the home lives in `src/content/pages/home.json`, not in components. Section components receive it as props and keep only structure, images, icons and review-mode notices.
 - `src/blocks/schemas.ts` holds the zod schema of each block's props and must not import components: `src/content.config.ts` reads it to validate pages, and an unknown type, invalid prop or extra key stops the build with the field path. `src/blocks/components.ts` maps each type to its component; its type makes `npm run check` fail when a schema has no component or the props do not fit it.
-- To add a block: add its schema to `schemas.ts`, write the component with `type Props = BlockProps<'type'>`, add it to `components.ts`, then use it in the page JSON.
+- To add a block: add its schema to `schemas.ts`, with a pt-BR `.meta({ title })` on the block and on every field, write the component with `type Props = BlockProps<'type'>`, add it to `components.ts`, then use it in the page JSON.
 - Business data stays in `src/config/site.ts`; never copy contact data into the JSON. Order markers (01, 02…) come from the item position, and `\n` in a title breaks the line.
 - The Hero code window reads `Hero.astro` itself and replaces each `{path}` expression of the excerpt with the prop value; keep the excerpt expressions as plain prop paths.
+- With `npm run dev`, `/_blocos/` opens the block editor of `@amdlemos/blocos` (enabled in `astro.config.ts`; dev server only, nothing in the build). Its forms come from the schema labels: `title` names the field, `multiline: true` makes a text box, `description` is the hint. Saving validates and writes `src/content/pages/<id>.json`; review that diff and commit it by hand, like any source change.
 
 ### Review-mode defaults (important)
 

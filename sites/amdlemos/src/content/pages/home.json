@@ -6,8 +6,14 @@
         "eyebrow": "Sites e sistemas · Maringá · PR",
         "title": "Um site à altura do seu trabalho.",
         "description": "Sites institucionais para empresas de Maringá e região, feitos para apresentar seu negócio, apoiar sua presença nas buscas e facilitar o contato.",
-        "primary": { "label": "Conversar sobre meu site", "href": "#contato" },
-        "secondary": { "label": "Ver um caso real", "href": "#caso" },
+        "primary": {
+          "label": "Conversar sobre meu site",
+          "href": "#contato"
+        },
+        "secondary": {
+          "label": "Ver um caso real",
+          "href": "#caso"
+        },
         "showcase": {
           "name": "CYMH Corretora de Seguros",
           "desktopAlt": "Página inicial do site da CYMH Corretora de Seguros, feito pela AMDLEMOS.",
@@ -24,9 +30,18 @@
           "title": "Tudo o que\nseu site precisa.",
           "copy": "Conteúdo claro. Visual próprio. Navegação simples.",
           "pages": [
-            { "name": "Empresa", "caption": "Seu negócio" },
-            { "name": "Serviços", "caption": "O que você faz" },
-            { "name": "Contato", "caption": "Como falar" }
+            {
+              "name": "Empresa",
+              "caption": "Seu negócio"
+            },
+            {
+              "name": "Serviços",
+              "caption": "O que você faz"
+            },
+            {
+              "name": "Contato",
+              "caption": "Como falar"
+            }
           ]
         },
         "local": {
@@ -38,7 +53,10 @@
         "contact": {
           "label": "Contato direto",
           "title": "O próximo passo,\nsempre à mão.",
-          "path": ["Site", "WhatsApp"]
+          "path": [
+            "Site",
+            "WhatsApp"
+          ]
         }
       }
     },
@@ -54,7 +72,11 @@
             "title": "Site institucional",
             "copy": "Páginas claras sobre quem você é, o que faz e como contratar. Texto, estrutura e visual feitos sob medida para o seu negócio. A partir de R$ 800, com valor e prazo combinados antes de começar.",
             "deliverablesLabel": "Entregas do site institucional",
-            "deliverables": ["Estrutura e conteúdo", "Visual sob medida", "Experiência no celular"]
+            "deliverables": [
+              "Estrutura e conteúdo",
+              "Visual sob medida",
+              "Experiência no celular"
+            ]
           },
           {
             "id": "seo-local",
@@ -62,7 +84,11 @@
             "title": "SEO local",
             "copy": "Configuração técnica, dados estruturados e Perfil da Empresa no Google alinhados para ajudar sua empresa a aparecer nas buscas da região.",
             "deliverablesLabel": "Entregas de SEO local",
-            "deliverables": ["Configuração técnica", "Dados estruturados", "Perfil da Empresa"]
+            "deliverables": [
+              "Configuração técnica",
+              "Dados estruturados",
+              "Perfil da Empresa"
+            ]
           },
           {
             "id": "integracoes",
@@ -70,7 +96,11 @@
             "title": "Integrações",
             "copy": "WhatsApp, mapas, formulários, agendamento e medição de visitas, ligados ao site do jeito que sua rotina precisa.",
             "deliverablesLabel": "Possibilidades de integração",
-            "deliverables": ["WhatsApp e mapas", "Formulários e agenda", "Medição de visitas"]
+            "deliverables": [
+              "WhatsApp e mapas",
+              "Formulários e agenda",
+              "Medição de visitas"
+            ]
           },
           {
             "id": "suporte",
@@ -78,7 +108,11 @@
             "title": "Manutenção e suporte",
             "copy": "Atualizações, backups, segurança e pequenas alterações por um valor mensal fixo. Pediu, a gente resolve.",
             "deliverablesLabel": "Entregas de manutenção e suporte",
-            "deliverables": ["Atualizações e backups", "Segurança", "Pequenas alterações"]
+            "deliverables": [
+              "Atualizações e backups",
+              "Segurança",
+              "Pequenas alterações"
+            ]
           }
         ],
         "products": {
@@ -167,8 +201,14 @@
         "description": "A AMDLEMOS cria e cuida de sites para pequenas empresas de Maringá e região, sem intermediários e sem pacote engessado.",
         "note": "Além dos serviços, planejamos produtos próprios de software. Detalhes serão apresentados após validação.",
         "facts": [
-          { "term": "Sede", "value": "Maringá, PR" },
-          { "term": "Atendimento", "value": "Presencial ou online" }
+          {
+            "term": "Sede",
+            "value": "Maringá, PR"
+          },
+          {
+            "term": "Atendimento",
+            "value": "Presencial ou online"
+          }
         ],
         "photoAlt": "Praça arborizada em Maringá, com prédios ao fundo."
       }
@@ -178,8 +218,14 @@
       "props": {
         "art": "catedral",
         "size": 6,
-        "labels": ["</section>", "<section id=\"duvidas\">"],
-        "captions": ["Maringá · PR", "23°25′ S · 51°56′ O"]
+        "labels": [
+          "</section>",
+          "<section id=\"duvidas\">"
+        ],
+        "captions": [
+          "Maringá · PR",
+          "23°25′ S · 51°56′ O"
+        ]
       }
     },
     {

@@ -28,7 +28,7 @@ import type { BlockSchemas } from '@amdlemos/blocos/blocks';
 import { asciiDividerProps } from '@amdlemos/blocos/ascii/block';
 
 export const schemas = {
-  hero: z.strictObject({ title: z.string().min(1) }),
+  hero: z.strictObject({ title: z.string().min(1).meta({ title: 'Título' }) }).meta({ title: 'Abertura' }),
   'ascii-divider': asciiDividerProps,
 } satisfies BlockSchemas;
 ```
@@ -69,6 +69,26 @@ const page = await getEntry('pages', 'home');
 ---
 {page && <Blocks components={components} blocks={page.data.blocks} />}
 ```
+
+## Editor local
+
+`@amdlemos/blocos/editor` é uma integração Astro que abre, no servidor de desenvolvimento, um editor das páginas em `/_blocos/`. Ele lista os blocos de cada página, permite incluir, remover, reordenar e editar as props em formulários gerados dos schemas, valida ao salvar com o mesmo `pageSchema` da coleção e grava o JSON da página, com a prévia do site ao lado. Nada do editor entra no build.
+
+```ts
+// astro.config.ts
+import { defineConfig } from 'astro/config';
+import blocksEditor from '@amdlemos/blocos/editor';
+
+export default defineConfig({
+  integrations: [blocksEditor()],
+});
+```
+
+- Opções: `schemas`, o módulo que exporta `schemas` (padrão `/src/blocks/schemas.ts`), e `pages`, a pasta das páginas (padrão `src/content/pages`). Cada `<id>.json` da pasta, com id em minúsculas, números e hífens, vira uma página do editor; a prévia abre `/` para `home` e `/<id>/` para as demais.
+- Os formulários saem do JSON Schema que o zod gera das props. Dê a cada bloco e a cada campo um rótulo com `.meta({ title: '...' })`; `multiline: true` troca o campo por uma caixa de texto, e `description` aparece como dica abaixo dele. Sem `title`, o editor mostra o nome da chave.
+- Salvar grava o JSON de entrada, formatado com `JSON.stringify(página, null, 2)`, nunca a saída das transformações: a arte do separador continua gravada pelo nome. Erros de validação voltam com o caminho e aparecem junto do campo.
+- A API só aceita gravação em JSON vinda da própria origem do servidor de desenvolvimento.
+- O editor grava direto no arquivo; o JSON é revisado e versionado como qualquer outra mudança.
 
 ## Arte em caracteres
 

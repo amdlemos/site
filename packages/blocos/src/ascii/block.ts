@@ -6,12 +6,18 @@ import { catedral } from './arts/catedral';
 export const arts = { catedral } satisfies Record<string, AsciiArt>;
 
 type ArtName = keyof typeof arts;
-const pair = z.tuple([z.string(), z.string()]);
+const pair = (title: string) =>
+  z.tuple([z.string().meta({ title: 'Esquerda' }), z.string().meta({ title: 'Direita' })]).meta({ title });
 
 /** Props do bloco AsciiDivider. A arte vem pelo nome, e o schema a troca pelo desenho. */
-export const asciiDividerProps = z.strictObject({
-  art: z.enum(Object.keys(arts) as [ArtName, ...ArtName[]]).transform((name): AsciiArt => arts[name]),
-  size: z.number().positive().optional(),
-  labels: pair.optional(),
-  captions: pair.optional(),
-});
+export const asciiDividerProps = z
+  .strictObject({
+    art: z
+      .enum(Object.keys(arts) as [ArtName, ...ArtName[]])
+      .meta({ title: 'Arte' })
+      .transform((name): AsciiArt => arts[name]),
+    size: z.number().positive().meta({ title: 'Tamanho da fonte (px)' }).optional(),
+    labels: pair('Rótulos sobre a linha').optional(),
+    captions: pair('Legendas abaixo da linha').optional(),
+  })
+  .meta({ title: 'Separador em caracteres' });
