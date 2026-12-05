@@ -18,7 +18,7 @@ Node.js 22.12 ou superior. Na raiz:
 - `npm run check` — `tsc` no pacote `@amdlemos/blocos` e `astro check` no site.
 - `npm run ascii-art -- --help` — gerador de artes em caracteres a partir de fotos.
 
-O deploy (`.github/workflows/deploy.yml`) instala na raiz, valida e builda o site e publica `sites/amdlemos/dist` no GitHub Pages.
+O deploy (`.github/workflows/deploy.yml`) instala na raiz, valida e builda o site e publica `sites/amdlemos/dist` no GitHub Pages. Na `main`, o botão Publicar do editor faz o commit da página e o envia, o que dispara o deploy.
 
 ## Somar um site ou um pacote
 
