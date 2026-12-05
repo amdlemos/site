@@ -68,7 +68,8 @@ Mensagem de commit: `refactor: converte as seções da home para React`.
 
 ## T3 — Documentação
 
-Arquivos: `packages/blocos/README.md`, `sites/amdlemos/CLAUDE.md`, `sites/amdlemos/DESIGN.md`.
+Arquivos: `packages/blocos/README.md`, `sites/amdlemos/CLAUDE.md`, `sites/amdlemos/DESIGN.md`,
+`README.md` e `CLAUDE.md` da raiz.
 
 Aceite: os documentos descrevem o código como ficou.
 
