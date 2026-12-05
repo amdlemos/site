@@ -3,6 +3,10 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # O site da CYMH tem o próprio workflow (deploy-cymhseguros.yml).
+    paths-ignore:
+      - 'sites/cymhseguros/**'
+      - '.github/workflows/deploy-cymhseguros.yml'
   workflow_dispatch:
 
 permissions:

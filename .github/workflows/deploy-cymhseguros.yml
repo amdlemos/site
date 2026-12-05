@@ -1,0 +1,41 @@
+name: Deploy cymhseguros.com.br
+
+# O site da CYMH é buildado aqui e publicado pelo repositório dela, dono do domínio e do GitHub Pages:
+# este workflow valida o build e avisa aquele repositório, que builda o mesmo commit e o publica.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'sites/cymhseguros/**'
+      - 'package-lock.json'
+      - '.github/workflows/deploy-cymhseguros.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cymhseguros
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check -w sites/cymhseguros
+      - run: npm run build -w sites/cymhseguros
+      - name: Avisa o repositório do domínio
+        env:
+          GH_TOKEN: ${{ secrets.CYMH_DEPLOY_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::Sem o segredo CYMH_DEPLOY_TOKEN: o build passou, mas cymhseguros.com.br não foi atualizado."
+            exit 0
+          fi
+          gh api repos/cymhseguros/cymh-site/dispatches -f event_type=deploy -f "client_payload[ref]=$GITHUB_SHA"

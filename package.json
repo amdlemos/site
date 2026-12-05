@@ -14,7 +14,10 @@
     "dev": "npm run dev -w sites/amdlemos",
     "build": "npm run build -w sites/amdlemos",
     "preview": "npm run preview -w sites/amdlemos",
-    "check": "npm run check -w packages/blocos && npm run check -w sites/amdlemos",
+    "dev:cymhseguros": "npm run dev -w sites/cymhseguros",
+    "build:cymhseguros": "npm run build -w sites/cymhseguros",
+    "preview:cymhseguros": "npm run preview -w sites/cymhseguros",
+    "check": "npm run check -w packages/blocos && npm run check -w sites/amdlemos && npm run check -w sites/cymhseguros",
     "ascii-art": "ascii-art"
   }
 }
