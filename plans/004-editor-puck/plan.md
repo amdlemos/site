@@ -37,7 +37,9 @@ rodapé na prévia e o cymh-site.
 - O `dev` e o `build` do site limpam o cache de conteúdo (`--force`). O Astro só invalida esse cache
   quando o `content.config.ts` muda, e os schemas ficam em outro módulo. Sem isso, uma mudança de
   schema não revalida as páginas: o build local passa onde o da publicação falha. Foi o que aconteceu
-  na T1, que serviu o desenho guardado no lugar do nome.
+  na T1, que serviu o desenho guardado no lugar do nome. No `dev`, o `--force` do Astro 7 também
+  substitui um servidor do site que já esteja no ar, em vez de recusar a subir; isso evita servidores
+  esquecidos.
 - Edição na página é opt-in por campo (`.meta({ inline: true })`). Na prévia, o Puck entrega um
   elemento editável no lugar do texto, e isso quebraria atributos e contas. Sem a marca, o campo
   fica só no painel.
