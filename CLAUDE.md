@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm workspaces monorepo for AMDLEMOS.
 
 - `sites/amdlemos/` — the institutional site, published at amdlemos.com. Read `sites/amdlemos/CLAUDE.md` before working there; `sites/amdlemos/DESIGN.md` is its decision record.
+- `sites/cymhseguros/` — the site of the client CYMH Corretora de Seguros, copied from `cymhseguros/cymh-site` and published at cymhseguros.com.br by that repository. Read `sites/cymhseguros/README.md` before working there; its output must not change unless the client asks.
 - `packages/blocos/` — `@amdlemos/blocos`, reusable components for the Astro sites shipped as source (`.astro`, `.ts` and `.tsx`, no build step); blocks are React rendered to static HTML at build time. See `packages/blocos/README.md`.
 - `plans/` — one folder per PR, recording decisions.
 - `apps/` — reserved for the hosted version of the block editor.
@@ -15,8 +16,9 @@ npm workspaces monorepo for AMDLEMOS.
 
 Node.js >= 22.12. No test suite or linter; validation is type-check plus build. Run from the repository root:
 
-- `npm run dev` — Astro dev server for the site; the block editor opens at `/_blocos/`
-- `npm run check` — `tsc` on `@amdlemos/blocos`, then `astro check` (TypeScript/Astro diagnostics) on the site
+- `npm run dev` — Astro dev server for the institutional site; the block editor opens at `/_blocos/`
+- `npm run dev:cymhseguros`, `npm run build:cymhseguros`, `npm run preview:cymhseguros` — the same for the CYMH site
+- `npm run check` — `tsc` on `@amdlemos/blocos`, then `astro check` (TypeScript/Astro diagnostics) on both sites
 - `npm run build` — static build to `sites/amdlemos/dist/`
 - `npm run preview` — serve the built output
 - `npm run ascii-art -- --help` — ASCII art generator from `@amdlemos/blocos`
