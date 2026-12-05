@@ -122,3 +122,7 @@ A home passou a ser desenhada a partir de src/content/pages/home.json, uma lista
 ## Blocos em React
 
 Os blocos da home e a arte em caracteres passaram a ser componentes React, para que o editor visual desenhe a prévia com os mesmos componentes do site, sem uma segunda versão de cada bloco. O Astro continua gerando o HTML no build: a página não recebe JavaScript, e a integração do React fica de fora, porque publicaria o runtime mesmo sem uso. A página publicada não mudou, salvo a janela do hero, que mostra Hero.tsx com os números de linha desse arquivo. Os títulos de duas linhas da visão geral quebram por white-space: pre-line, não por <br>, para o texto chegar inteiro ao elemento.
+
+## Editor com Puck
+
+O editor de blocos passou a ser o Puck. O texto é editado na própria prévia, que usa os componentes e o CSS do site e acompanha cada tecla; destinos de links, textos alternativos e âncoras ficam no painel. A interface anterior, com formulários à esquerda e a prévia recarregada ao salvar, foi descartada depois de testada. Na prévia, as respostas das Dúvidas ficam abertas para edição, e a janela de código da Abertura acompanha o texto digitado; a página publicada não muda.
