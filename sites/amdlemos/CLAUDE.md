@@ -6,12 +6,20 @@ Rules for the site in `sites/amdlemos`, published at amdlemos.com. Paths below a
 
 Static Astro site (`output: 'static'`, `trailingSlash: 'always'`), a single institutional home for AMDLEMOS (web sites for small businesses in Maringá, PR). No client framework, hydration, backend, CMS, analytics or forms; there must be no executable JavaScript. All assets and the font (Instrument Sans WOFF2) are local.
 
-- `src/pages/index.astro` composes the home from section components in `src/components/`. Order: header, Hero, ServiceOverview, Services, Benefits, CymhCase, Process, About, the Catedral `AsciiDivider` (from `@amdlemos/blocos`), Faq, Contact, footer. Each component is a full section.
+- `src/pages/index.astro` renders the page `home` of the `pages` collection (`src/content/pages/home.json`) between the header and the footer, with `Blocks.astro` from `@amdlemos/blocos`. The block order lives in `home.json`; today: Hero, ServiceOverview, Services, Benefits, CymhCase, Process, About, the Catedral `AsciiDivider` (from `@amdlemos/blocos`), Faq, Contact. Each section component is a full section.
 - `src/layouts/BaseLayout.astro` owns language, meta/SEO and Organization JSON-LD.
 - `src/config/site.ts` is the single source of confirmed business data (origin, WhatsApp, phone, email, address, CNPJ, CYMH URL, social image). It validates values at build time (throws on non-HTTPS or malformed input). `astro.config.ts` reads `origin` from it.
 - `src/pages/robots.txt.ts` and `sitemap.xml.ts` are generated from `site.ts`.
 - `Brand.astro` is the wordmark (lowercase `amdlemos`, square green dot).
 - Styling is plain CSS in `src/styles/global.css` (design tokens + section rules); it also maps the `--ascii-*` theme of `@amdlemos/blocos` to the site tokens.
+
+### Blocks and page text
+
+- The editorial text of the home lives in `src/content/pages/home.json`, not in components. Section components receive it as props and keep only structure, images, icons and review-mode notices.
+- `src/blocks/schemas.ts` holds the zod schema of each block's props and must not import components: `src/content.config.ts` reads it to validate pages, and an unknown type, invalid prop or extra key stops the build with the field path. `src/blocks/components.ts` maps each type to its component; its type makes `npm run check` fail when a schema has no component or the props do not fit it.
+- To add a block: add its schema to `schemas.ts`, write the component with `type Props = BlockProps<'type'>`, add it to `components.ts`, then use it in the page JSON.
+- Business data stays in `src/config/site.ts`; never copy contact data into the JSON. Order markers (01, 02…) come from the item position, and `\n` in a title breaks the line.
+- The Hero code window reads `Hero.astro` itself and replaces each `{path}` expression of the excerpt with the prop value; keep the excerpt expressions as plain prop paths.
 
 ### Review-mode defaults (important)
 

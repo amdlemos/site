@@ -1,0 +1,223 @@
+{
+  "blocks": [
+    {
+      "type": "hero",
+      "props": {
+        "eyebrow": "Sites e sistemas · Maringá · PR",
+        "title": "Um site à altura do seu trabalho.",
+        "description": "Sites institucionais para empresas de Maringá e região, feitos para apresentar seu negócio, apoiar sua presença nas buscas e facilitar o contato.",
+        "primary": { "label": "Conversar sobre meu site", "href": "#contato" },
+        "secondary": { "label": "Ver um caso real", "href": "#caso" },
+        "showcase": {
+          "name": "CYMH Corretora de Seguros",
+          "desktopAlt": "Página inicial do site da CYMH Corretora de Seguros, feito pela AMDLEMOS.",
+          "mobileAlt": "O mesmo site da CYMH no celular."
+        }
+      }
+    },
+    {
+      "type": "service-overview",
+      "props": {
+        "label": "Representação de um site institucional com presença local e contato direto",
+        "site": {
+          "label": "Site institucional",
+          "title": "Tudo o que\nseu site precisa.",
+          "copy": "Conteúdo claro. Visual próprio. Navegação simples.",
+          "pages": [
+            { "name": "Empresa", "caption": "Seu negócio" },
+            { "name": "Serviços", "caption": "O que você faz" },
+            { "name": "Contato", "caption": "Como falar" }
+          ]
+        },
+        "local": {
+          "label": "Presença local",
+          "town": "Maringá",
+          "region": "e região",
+          "meta": "busca · presença · contato"
+        },
+        "contact": {
+          "label": "Contato direto",
+          "title": "O próximo passo,\nsempre à mão.",
+          "path": ["Site", "WhatsApp"]
+        }
+      }
+    },
+    {
+      "type": "services",
+      "props": {
+        "title": "Da criação à manutenção.",
+        "description": "Sites institucionais para empresas de Maringá e região, com presença local, integrações e suporte.",
+        "cards": [
+          {
+            "id": "site-institucional",
+            "kind": "site",
+            "title": "Site institucional",
+            "copy": "Páginas claras sobre quem você é, o que faz e como contratar. Texto, estrutura e visual feitos sob medida para o seu negócio. A partir de R$ 800, com valor e prazo combinados antes de começar.",
+            "deliverablesLabel": "Entregas do site institucional",
+            "deliverables": ["Estrutura e conteúdo", "Visual sob medida", "Experiência no celular"]
+          },
+          {
+            "id": "seo-local",
+            "kind": "local",
+            "title": "SEO local",
+            "copy": "Configuração técnica, dados estruturados e Perfil da Empresa no Google alinhados para ajudar sua empresa a aparecer nas buscas da região.",
+            "deliverablesLabel": "Entregas de SEO local",
+            "deliverables": ["Configuração técnica", "Dados estruturados", "Perfil da Empresa"]
+          },
+          {
+            "id": "integracoes",
+            "kind": "integrations",
+            "title": "Integrações",
+            "copy": "WhatsApp, mapas, formulários, agendamento e medição de visitas, ligados ao site do jeito que sua rotina precisa.",
+            "deliverablesLabel": "Possibilidades de integração",
+            "deliverables": ["WhatsApp e mapas", "Formulários e agenda", "Medição de visitas"]
+          },
+          {
+            "id": "suporte",
+            "kind": "support",
+            "title": "Manutenção e suporte",
+            "copy": "Atualizações, backups, segurança e pequenas alterações por um valor mensal fixo. Pediu, a gente resolve.",
+            "deliverablesLabel": "Entregas de manutenção e suporte",
+            "deliverables": ["Atualizações e backups", "Segurança", "Pequenas alterações"]
+          }
+        ],
+        "products": {
+          "label": "Produtos próprios de software",
+          "status": "Planejados. Detalhes pendentes."
+        }
+      }
+    },
+    {
+      "type": "benefits",
+      "props": {
+        "eyebrow": "Para sua rotina",
+        "title": "Um site não é enfeite. É onde o cliente decide se vai falar com você.",
+        "items": [
+          {
+            "title": "Encontrado no Google",
+            "copy": "Estrutura e conteúdo pensados para buscas locais, integrados ao seu Perfil da Empresa no Google."
+          },
+          {
+            "title": "Rápido no celular",
+            "copy": "Pensado para visitas pelo celular. O site abre rápido mesmo no 4G, sem travar e sem perder o cliente."
+          },
+          {
+            "title": "Contato a um toque",
+            "copy": "WhatsApp, telefone, rota no mapa e formulário sempre à mão. Quem quer falar com você, fala."
+          },
+          {
+            "title": "Sem dor de cabeça",
+            "copy": "Domínio, hospedagem, segurança e atualizações cuidados por nós. Você cuida da sua empresa."
+          }
+        ]
+      }
+    },
+    {
+      "type": "cymh-case",
+      "props": {
+        "eyebrow": "Caso real",
+        "title": "CYMH Corretora de Seguros",
+        "meta": "Maringá, PR · Site institucional e SEO local",
+        "description": "Desenvolvemos e otimizamos o site da corretora com foco em presença local: estrutura das páginas, conteúdo sobre cada tipo de seguro, dados da empresa organizados para o Google e contato direto pelo WhatsApp.",
+        "resultsTitle": "O que observamos após a publicação",
+        "results": [
+          "Presença no bloco de mapas do Google (Local Pack) em buscas locais da corretora.",
+          "Boas posições orgânicas em consultas específicas de seguros em Maringá.",
+          "O Google passou a usar o site como fonte para descrever a empresa."
+        ],
+        "disclaimer": "Resultados observados neste projeto. Posições no Google variam e nenhuma empresa séria pode garanti-las.",
+        "linkLabel": "Visitar o site da CYMH",
+        "shots": {
+          "desktopAlt": "Página inicial do site da CYMH Corretora de Seguros no desktop, com o título Confiança e solidez para proteger você.",
+          "servicesAlt": "Página de produtos e serviços do site da CYMH, com seguros, consórcios e financiamentos.",
+          "mobileAlt": "Página inicial do site da CYMH no celular."
+        }
+      }
+    },
+    {
+      "type": "process",
+      "props": {
+        "eyebrow": "Como funciona",
+        "title": "Quatro etapas, prazo e valor combinados antes de começar.",
+        "steps": [
+          {
+            "title": "Conversa",
+            "copy": "Entendemos sua empresa, seus clientes e o que o site precisa resolver."
+          },
+          {
+            "title": "Proposta",
+            "copy": "Escopo, prazo e valor por escrito. Sem surpresa no meio do caminho."
+          },
+          {
+            "title": "Construção",
+            "copy": "Você acompanha, comenta e aprova cada parte antes de ir ao ar."
+          },
+          {
+            "title": "No ar e acompanhado",
+            "copy": "Publicamos, configuramos o Google e seguimos cuidando do site."
+          }
+        ]
+      }
+    },
+    {
+      "type": "about",
+      "props": {
+        "eyebrow": "Sobre a AMDLEMOS",
+        "title": "Você fala direto com quem faz o seu site.",
+        "description": "A AMDLEMOS cria e cuida de sites para pequenas empresas de Maringá e região, sem intermediários e sem pacote engessado.",
+        "note": "Além dos serviços, planejamos produtos próprios de software. Detalhes serão apresentados após validação.",
+        "facts": [
+          { "term": "Sede", "value": "Maringá, PR" },
+          { "term": "Atendimento", "value": "Presencial ou online" }
+        ],
+        "photoAlt": "Praça arborizada em Maringá, com prédios ao fundo."
+      }
+    },
+    {
+      "type": "ascii-divider",
+      "props": {
+        "art": "catedral",
+        "size": 6,
+        "labels": ["</section>", "<section id=\"duvidas\">"],
+        "captions": ["Maringá · PR", "23°25′ S · 51°56′ O"]
+      }
+    },
+    {
+      "type": "faq",
+      "props": {
+        "title": "Dúvidas frequentes",
+        "description": "Não achou a sua? Pergunte pelo WhatsApp.",
+        "questions": [
+          {
+            "question": "Quanto custa um site?",
+            "answer": "Sites institucionais começam em R$ 800. O valor final depende do que o seu projeto realmente precisa e é combinado antes de começar."
+          },
+          {
+            "question": "Em quanto tempo fica pronto?",
+            "answer": "A partir de 7 dias úteis, contados depois que você envia as informações e os materiais necessários. Antes de começar, combinamos o prazo do seu projeto."
+          },
+          {
+            "question": "Vocês garantem primeiro lugar no Google?",
+            "answer": "Não, e desconfie de quem garante. Fazemos o site do jeito que o Google entende e valoriza; o posicionamento depende também da concorrência e do histórico da empresa."
+          },
+          {
+            "question": "Preciso ter domínio e hospedagem?",
+            "answer": "Não. Cuidamos disso. Se você já tiver, aproveitamos o que existe."
+          },
+          {
+            "question": "Atendem fora de Maringá?",
+            "answer": "Sim. Atendemos Sarandi, Paiçandu, Mandaguari e toda a região, e também empresas de outras cidades por videochamada."
+          }
+        ]
+      }
+    },
+    {
+      "type": "contact",
+      "props": {
+        "title": "Vamos conversar sobre o site da sua empresa?",
+        "whatsappLabel": "Chamar no WhatsApp",
+        "emailLabel": "Ou escreva para"
+      }
+    }
+  ]
+}

@@ -12,6 +12,64 @@ Neste monorepo, declare a dependência no `package.json` do site e rode `npm ins
 
 O pacote ainda é privado. A distribuição para outros repositórios, como o cymh-site, é decidida no plano 003.
 
+## Páginas por blocos
+
+Uma página é uma lista ordenada de blocos `{ "type": ..., "props": ... }`. O pacote traz o contrato; a lista de blocos é de cada site.
+
+- `@amdlemos/blocos/blocks`: `pageSchema(schemas)` monta o schema de uma página a partir do schema zod (`astro/zod`) das props de cada tipo de bloco. Tipo desconhecido, prop inválida ou chave a mais param o build citando o campo, como `blocks.3.props.title`. `BlockComponents<typeof schemas>` tipa o mapa de componentes: o `astro check` acusa tipo sem componente e props que não servem ao componente.
+- `@amdlemos/blocos/blocks/Blocks.astro` desenha os blocos de uma página, na ordem, com o componente de cada tipo.
+
+Guarde os schemas num módulo sem componentes, porque o `content.config.ts` o importa, e ligue os componentes noutro. Use `z.strictObject` nas props, para que uma chave errada no JSON pare o build em vez de sumir.
+
+```ts
+// src/blocks/schemas.ts
+import { z } from 'astro/zod';
+import type { BlockSchemas } from '@amdlemos/blocos/blocks';
+import { asciiDividerProps } from '@amdlemos/blocos/ascii/block';
+
+export const schemas = {
+  hero: z.strictObject({ title: z.string().min(1) }),
+  'ascii-divider': asciiDividerProps,
+} satisfies BlockSchemas;
+```
+
+```ts
+// src/blocks/components.ts
+import type { BlockComponents } from '@amdlemos/blocos/blocks';
+import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider.astro';
+import Hero from '../components/Hero.astro';
+import type { schemas } from './schemas';
+
+export const components: BlockComponents<typeof schemas> = { hero: Hero, 'ascii-divider': AsciiDivider };
+```
+
+```ts
+// src/content.config.ts
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { pageSchema } from '@amdlemos/blocos/blocks';
+import { schemas } from './blocks/schemas';
+
+const pages = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/pages' }),
+  schema: pageSchema(schemas),
+});
+
+export const collections = { pages };
+```
+
+```astro
+---
+// src/pages/index.astro
+import { getEntry } from 'astro:content';
+import Blocks from '@amdlemos/blocos/blocks/Blocks.astro';
+import { components } from '../blocks/components';
+
+const page = await getEntry('pages', 'home');
+---
+{page && <Blocks components={components} blocks={page.data.blocks} />}
+```
+
 ## Arte em caracteres
 
 ```astro
@@ -26,6 +84,7 @@ import { catedral } from '@amdlemos/blocos/ascii/arts/catedral';
 
 - `AsciiDivider` é uma faixa decorativa com a arte no centro, rótulos dos dois lados da base e legendas abaixo da linha. Props: `art`, `size` (px da fonte, padrão 6, 15% menor no celular), `labels` e `captions` (pares de texto, opcionais).
 - `AsciiArt` desenha só a arte. Props: `art`, `size` e `label`; com `label` vira imagem acessível, sem ele é decorativa.
+- Como bloco de página, use `asciiDividerProps`, de `@amdlemos/blocos/ascii/block`, com o componente `AsciiDivider`. No JSON a arte vem pelo nome (`"art": "catedral"`), e o schema a troca pelo desenho; as demais props são `size`, `labels` e `captions`.
 - Uma arte (tipo `AsciiArt` de `@amdlemos/blocos/ascii/art`) tem `rows`, o desenho, e `tones`, o mapa de tons na mesma forma: 1 claro, 2 médio, 3 escuro, `a` destaque. As duas aceitam `String.raw` e são validadas no build. Artes prontas ficam em `@amdlemos/blocos/ascii/arts/<nome>`; hoje há `catedral`.
 
 ### Tema

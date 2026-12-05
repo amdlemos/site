@@ -1,45 +1,45 @@
+---
+import type { BlockProps } from '../blocks/schemas';
+
+type Props = BlockProps<'service-overview'>;
+const { label, site, local, contact } = Astro.props;
+---
 <div class="overview__section">
-  <figure class="overview__figure" aria-label="Representação de um site institucional com presença local e contato direto">
+  <figure class="overview__figure" aria-label={label}>
     <div class="overview__showcase">
       <div class="overview__panel overview__site">
         <div>
-          <p class="overview__panel-label"><span class="overview__mark" aria-hidden="true"></span>Site institucional</p>
-          <p class="overview__site-title">Tudo o que<br />seu site precisa.</p>
-          <p class="overview__site-copy">Conteúdo claro. Visual próprio. Navegação simples.</p>
+          <p class="overview__panel-label"><span class="overview__mark" aria-hidden="true"></span>{site.label}</p>
+          <p class="overview__site-title">{site.title.split('\n').map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</p>
+          <p class="overview__site-copy">{site.copy}</p>
         </div>
         <dl class="overview__site-pages">
-          <div class="overview__site-page">
-            <dt><span class="overview__page-mark" aria-hidden="true"></span>Empresa</dt>
-            <dd>Seu negócio</dd>
-          </div>
-          <div class="overview__site-page">
-            <dt><span class="overview__page-mark" aria-hidden="true"></span>Serviços</dt>
-            <dd>O que você faz</dd>
-          </div>
-          <div class="overview__site-page">
-            <dt><span class="overview__page-mark" aria-hidden="true"></span>Contato</dt>
-            <dd>Como falar</dd>
-          </div>
+          {site.pages.map((page) => (
+            <div class="overview__site-page">
+              <dt><span class="overview__page-mark" aria-hidden="true"></span>{page.name}</dt>
+              <dd>{page.caption}</dd>
+            </div>
+          ))}
         </dl>
       </div>
 
       <div class="overview__panel overview__local">
-        <p class="overview__panel-label"><span>Presença local</span><span aria-hidden="true">02</span></p>
+        <p class="overview__panel-label"><span>{local.label}</span><span aria-hidden="true">02</span></p>
         <div class="overview__town">
-          <p class="overview__town-name">Maringá</p>
+          <p class="overview__town-name">{local.town}</p>
           <div class="overview__town-rule" aria-hidden="true"><span></span></div>
-          <p class="overview__town-region">e região</p>
-          <p class="overview__town-meta" aria-hidden="true">busca · presença · contato</p>
+          <p class="overview__town-region">{local.region}</p>
+          <p class="overview__town-meta" aria-hidden="true">{local.meta}</p>
         </div>
       </div>
 
       <div class="overview__panel overview__contact">
-        <p class="overview__panel-label">Contato direto</p>
-        <p class="overview__panel-title">O próximo passo,<br />sempre à mão.</p>
+        <p class="overview__panel-label">{contact.label}</p>
+        <p class="overview__panel-title">{contact.title.split('\n').map((line, index) => <Fragment>{index > 0 && <br />}{line}</Fragment>)}</p>
         <div class="overview__contact-path">
-          <span>Site</span>
+          <span>{contact.path[0]}</span>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false"><path d="M4 12h16m-6-6 6 6-6 6"></path></svg>
-          <span>WhatsApp</span>
+          <span>{contact.path[1]}</span>
         </div>
       </div>
     </div>
