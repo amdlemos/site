@@ -1,0 +1,78 @@
+<!-- Comunicado oficial: abre em toda visita até o visitante confirmar a leitura -->
+<style is:inline>
+  html:has(#comunicado[open]) { overflow: hidden; }
+  #comunicado {
+    --lado: 1.25rem;
+    margin: auto; padding: 0; border: none; border-radius: 8px;
+    width: calc(100% - 2rem); max-width: 560px;
+    max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem);
+    background: #fbfaf8; color: #222836;
+    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  #comunicado[open] { display: flex; flex-direction: column; }
+  #comunicado::backdrop { background: rgba(10,30,61,0.7); }
+  .comunicado-corpo { overflow-y: auto; min-height: 0; padding: 1.5rem var(--lado); }
+  .comunicado-corpo h2 {
+    border-top: 3px solid #06317a; padding-top: 1.5rem; margin-bottom: 1.25rem;
+    color: #06317a; font-size: clamp(1.35rem, 6.2vw, 2rem); line-height: 1.2;
+    text-transform: uppercase;
+  }
+  .comunicado-corpo p { font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem; text-wrap: pretty; }
+  .comunicado-corpo h3 {
+    color: #06317a; font-size: 0.85rem; line-height: 1.4; text-transform: uppercase;
+    margin: 1.75rem 0 0.75rem; text-wrap: balance;
+  }
+  .comunicado-corpo ul {
+    list-style: none; background: #eeeeec; border-radius: 8px;
+    padding: 1rem; margin-bottom: 1.5rem; font-size: 0.875rem; line-height: 1.5;
+  }
+  .comunicado-corpo li + li { margin-top: 0.6rem; }
+  .comunicado-corpo .nowrap { white-space: nowrap; }
+  .comunicado-corpo .comunicado-assinatura { color: #06317a; font-style: italic; margin-bottom: 1.5rem; }
+  .comunicado-corpo img { display: block; height: 44px; width: auto; margin: 0 auto; }
+  .comunicado-rodape { padding: 1rem var(--lado); border-top: 1px solid #e4e4e0; }
+  @media (min-width: 600px) {
+    #comunicado { --lado: 2.5rem; }
+    .comunicado-corpo { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .comunicado-corpo ul { padding: 1.25rem 1.5rem; font-size: 0.95rem; }
+    .comunicado-rodape { padding-top: 1rem; padding-bottom: 1rem; }
+  }
+  .comunicado-rodape button {
+    width: 100%; padding: 0.8rem 1.5rem; border: none; border-radius: 3px;
+    background: #0a1e3d; color: #fff; cursor: pointer;
+    font-family: inherit; font-size: 0.95rem; font-weight: 600;
+  }
+  .comunicado-rodape button:hover { background: #1b3f72; }
+</style>
+<dialog id="comunicado" aria-labelledby="comunicado-titulo" data-nosnippet>
+  <div class="comunicado-corpo">
+    <h2 id="comunicado-titulo">Comunicado Oficial</h2>
+    <p>Alertamos nossos clientes, amigos e colaboradores para que redobrem a atenção com mensagens suspeitas. Sabemos que, nos dias atuais, o número de golpes e de fraudes digitais cresce a cada dia.</p>
+    <p>Por isso, pedimos que falem conosco sempre que identificarem qualquer atividade suspeita relacionada a seguros, consórcios, financiamentos ou a assuntos financeiros em geral.</p>
+    <h3>Nossos canais oficiais de atendimento são:</h3>
+    <ul>
+      <li>Cyrillo Comercial — <span class="nowrap">(44) 99810-2769</span></li>
+      <li>CYMH Administrativo — <span class="nowrap">(44) 99133-1092</span></li>
+      <li>Site: www.cymhseguros.com.br</li>
+    </ul>
+    <p class="comunicado-assinatura">Estamos à disposição.<br />Equipe CYMH Seguros</p>
+    <img src="logo.svg" alt="CYMH Corretora de Seguros" />
+  </div>
+  <form method="dialog" class="comunicado-rodape">
+    <button value="lido" autofocus>Li e entendi</button>
+  </form>
+</dialog>
+<script is:inline>
+  (function () {
+    // trocar o valor quando houver um comunicado novo, para ele reaparecer a quem já confirmou
+    var KEY = 'cymh_comunicado', VERSAO = 'golpes-2026-12';
+    var dialog = document.getElementById('comunicado');
+    if (localStorage.getItem(KEY) === VERSAO) return;
+    // só o botão grava: fechar com Esc não conta como leitura confirmada
+    dialog.querySelector('form').addEventListener('submit', function () {
+      localStorage.setItem(KEY, VERSAO);
+    });
+    dialog.showModal();
+  })();
+</script>
