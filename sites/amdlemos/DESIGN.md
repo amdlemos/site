@@ -126,3 +126,7 @@ Os blocos da home e a arte em caracteres passaram a ser componentes React, para 
 ## Editor com Puck
 
 O editor de blocos passou a ser o Puck. O texto é editado na própria prévia, que usa os componentes e o CSS do site e acompanha cada tecla; destinos de links, textos alternativos e âncoras ficam no painel. A interface anterior, com formulários à esquerda e a prévia recarregada ao salvar, foi descartada depois de testada. Na prévia, as respostas das Dúvidas ficam abertas para edição, e a janela de código da Abertura acompanha o texto digitado; a página publicada não muda.
+
+## Publicar com um clique
+
+Na `main`, Publicar faz o commit da página e o envia ao GitHub, e o deploy atualiza o amdlemos.com em cerca de um minuto. O commit leva só o arquivo da página, e o editor só publica com a `main` igual à do GitHub; fora disso, grava a página e diz o que fazer. Em outra branch, o editor só grava, o que serve para testar sem publicar.

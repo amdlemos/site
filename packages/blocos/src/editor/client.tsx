@@ -8,12 +8,14 @@ import { defaultValue, fromPuck, issueLabel, objectFields, toPuck, type Schema }
 
 /**
  * Editor Puck das páginas por blocos. Abre a página ?pagina=<id> (padrão home) pela API, desenha a
- * prévia com os componentes e o CSS do site e publica gravando o JSON, validado pelos schemas do site.
+ * prévia com os componentes e o CSS do site e publica gravando o JSON, validado pelos schemas do site;
+ * na branch do site, o servidor também faz o commit e o envia, e o deploy atualiza o site.
  */
 
 type PageBlock = { type: string; props: Record<string, unknown> };
 type Issue = { path: string[]; message: string };
-type Loaded = { config: Config; data: Data; schemas: Record<string, Schema>; pages: string[] };
+type Loaded = { config: Config; data: Data; schemas: Record<string, Schema>; pages: string[]; site?: string };
+type Saved = { issues?: Issue[]; error?: string; published?: string; notPublished?: string };
 
 const API = '/_blocos/api/pages';
 const pageId = new URLSearchParams(location.search).get('pagina') ?? 'home';
@@ -72,7 +74,7 @@ import.meta.hot?.on('vite:beforeFullReload', (payload: { path?: string }) => {
   if (Date.now() < skipReloadUntil) payload.path = '/_blocos-sem-recarga.html';
 });
 
-const Header = createContext({ message: '', dirty: false, pages: [] as string[] });
+const Header = createContext({ message: '', link: '', dirty: false, pages: [] as string[] });
 
 /** A prévia do Puck é um iframe: o CSS global do site entra só nele, sem mexer na interface do editor. */
 function SiteStyles({ children, document: frame }: { children: ReactNode; document?: Document }) {
@@ -90,9 +92,9 @@ function SiteStyles({ children, document: frame }: { children: ReactNode; docume
   return <>{children}</>;
 }
 
-/** Cabeçalho: situação da página e troca de página. */
+/** Cabeçalho: situação da página, link para o site depois de publicar e troca de página. */
 function HeaderActions({ children }: { children: ReactNode }) {
-  const { message, dirty, pages } = useContext(Header);
+  const { message, link, dirty, pages } = useContext(Header);
   const open = (id: string) => {
     if (dirty && !confirm('Há mudanças não publicadas. Trocar de página e descartá-las?')) return;
     location.search = `?pagina=${encodeURIComponent(id)}`;
@@ -101,7 +103,17 @@ function HeaderActions({ children }: { children: ReactNode }) {
     <>
       {dirty && <span style={{ alignSelf: 'center', fontSize: 13, whiteSpace: 'nowrap' }}>Mudanças não publicadas.</span>}
       {message && (
-        <span style={{ alignSelf: 'center', maxWidth: 460, maxHeight: 72, overflowY: 'auto', fontSize: 13, lineHeight: 1.35 }}>{message}</span>
+        <span style={{ alignSelf: 'center', maxWidth: 460, maxHeight: 72, overflowY: 'auto', fontSize: 13, lineHeight: 1.35 }}>
+          {message}
+          {link && (
+            <>
+              {' '}
+              <a href={link} target="_blank" rel="noreferrer">
+                Ver o site
+              </a>
+            </>
+          )}
+        </span>
       )}
       <select aria-label="Página" value={pageId} onChange={(event) => open(event.target.value)}>
         {pages.map((id) => (
@@ -160,6 +172,7 @@ const toBlocks = (data: Data, schemas: Record<string, Schema>): PageBlock[] =>
 function Editor() {
   const [loaded, setLoaded] = useState<Loaded | null>(null);
   const [message, setMessage] = useState('');
+  const [link, setLink] = useState('');
   const [dirty, setDirty] = useState(false);
   const saved = useRef('');
 
@@ -170,14 +183,15 @@ function Editor() {
     };
     Promise.all([
       fetch(`${API}/${encodeURIComponent(pageId)}`).then(json<{ page: { blocks: PageBlock[] }; blocks: Record<string, Schema> }>),
-      fetch(API).then(json<{ pages: string[] }>),
+      fetch(API).then(json<{ pages: string[]; site?: string }>),
     ])
-      .then(([{ page, blocks: schemas }, { pages }]) => {
+      .then(([{ page, blocks: schemas }, { pages, site }]) => {
         saved.current = JSON.stringify(page.blocks);
         setLoaded({
           config: buildConfig(schemas),
           schemas,
           pages,
+          site,
           data: {
             root: { props: {} },
             content: page.blocks.map((block, index) => ({
@@ -198,11 +212,12 @@ function Editor() {
   }, [dirty]);
 
   if (!loaded) return <p style={{ font: '14px system-ui', padding: 16 }}>{message || 'Carregando…'}</p>;
-  const { config, data, schemas, pages } = loaded;
+  const { config, data, schemas, pages, site } = loaded;
 
   const publish = async (next: Data) => {
     const blocks = toBlocks(next, schemas);
     setMessage('Publicando…');
+    setLink('');
     skipReloadUntil = Date.now() + 5000;
     try {
       const response = await fetch(`${API}/${encodeURIComponent(pageId)}`, {
@@ -210,11 +225,17 @@ function Editor() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ blocks }),
       });
-      const body = (await response.json().catch(() => ({}))) as { issues?: Issue[]; error?: string };
+      const body = (await response.json().catch(() => ({}))) as Saved;
       if (response.ok) {
         saved.current = JSON.stringify(blocks);
         setDirty(false);
-        setMessage(`Publicado às ${new Date().toLocaleTimeString('pt-BR')}.`);
+        const time = new Date().toLocaleTimeString('pt-BR');
+        if (body.published) {
+          setMessage(`Publicado às ${time} (commit ${body.published}); o site atualiza quando o deploy terminar.`);
+          setLink(site ?? '');
+        } else {
+          setMessage(`Gravado às ${time}, mas não publicado no site: ${body.notPublished}`);
+        }
       } else if (body.issues) {
         const issues = body.issues.map((issue) => `${issueLabel(issue.path, blocks, schemas)}: ${issue.message}`);
         setMessage(`Não publicado. ${issues.join('; ')}`);
@@ -227,7 +248,7 @@ function Editor() {
   };
 
   return (
-    <Header.Provider value={{ message, dirty, pages }}>
+    <Header.Provider value={{ message, link, dirty, pages }}>
       <Puck
         config={config}
         data={data}
