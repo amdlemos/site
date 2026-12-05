@@ -1,8 +1,10 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import type { Plugin, ViteDevServer } from 'vite';
 import type { BlockSchemas, pageSchema } from '../blocks/blocks';
+import { publishPage, type PublishResult, type PublishTarget } from './publish';
 
 export interface BlocksEditorOptions {
   /** Módulo que exporta `schemas`, como o Vite o resolve a partir da raiz do site. */
@@ -13,6 +15,11 @@ export interface BlocksEditorOptions {
   styles?: string[];
   /** Pasta das páginas JSON, relativa à raiz do site. */
   pages?: string;
+  /**
+   * Para onde Publicar envia a página depois de gravá-la: o commit vai à branch do remoto, cujo deploy
+   * atualiza o site. Padrão `{ remote: 'origin', branch: 'main' }`; `false` só grava o arquivo.
+   */
+  publish?: Partial<PublishTarget> | false;
 }
 
 const PAGE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -22,15 +29,26 @@ const SITE_MODULE = 'virtual:@amdlemos/blocos/editor/site';
 /**
  * Editor de páginas por blocos, só no servidor de desenvolvimento. /_blocos/ abre o editor Puck, que
  * desenha a prévia com os componentes e o CSS do site, e /_blocos/api/pages lista, lê e grava os JSON
- * da pasta de páginas, validados pelos schemas do site. Schemas e zod são carregados pelo Vite do
- * site, o mesmo que valida a coleção. Nada entra no build.
+ * da pasta de páginas, validados pelos schemas do site. Publicar grava a página e, na branch do site,
+ * faz o commit dela e o envia ao remoto. Schemas e zod são carregados pelo Vite do site, o mesmo que
+ * valida a coleção. Nada entra no build.
  */
 export default function blocksEditor(options: BlocksEditorOptions = {}): AstroIntegration {
   const schemasModule = options.schemas ?? '/src/blocks/schemas.ts';
   const componentsModule = options.components ?? '/src/blocks/components.ts';
   const styles = options.styles ?? ['/src/styles/global.css'];
   const pagesDir = (options.pages ?? 'src/content/pages').replace(/\/?$/, '/');
+  const target: PublishTarget | null = options.publish === false ? null : { remote: 'origin', branch: 'main', ...options.publish };
   let pagesUrl: URL;
+  let site: string | undefined;
+
+  // Uma publicação por vez: duas gravações seguidas não se misturam no arquivo nem no git.
+  let queue: Promise<unknown> = Promise.resolve();
+  const serial = <T>(task: () => Promise<T>) => {
+    const next = queue.then(task);
+    queue = next.catch(() => undefined);
+    return next;
+  };
 
   const listPages = async () =>
     (await readdir(pagesUrl))
@@ -72,15 +90,20 @@ export default function blocksEditor(options: BlocksEditorOptions = {}): AstroIn
       const issues = result.error.issues.map((issue) => ({ path: issue.path.map(String), message: issue.message }));
       return sendJson(res, 422, { issues });
     }
-    // Grava a página como chegou, já validada, sempre no mesmo formato.
-    await writeFile(new URL(`${id}.json`, pagesUrl), `${JSON.stringify(page, null, 2)}\n`);
-    sendJson(res, 200, { saved: id });
+    const file = new URL(`${id}.json`, pagesUrl);
+    const published = await serial(async (): Promise<PublishResult> => {
+      // Grava a página como chegou, já validada, sempre no mesmo formato; depois tenta publicá-la.
+      await writeFile(file, `${JSON.stringify(page, null, 2)}\n`);
+      if (!target) return { reason: 'a publicação está desligada neste site.' };
+      return publishPage(fileURLToPath(file), `content: atualiza a página ${id} pelo editor`, target);
+    });
+    sendJson(res, 200, 'commit' in published ? { saved: id, published: published.commit } : { saved: id, notPublished: published.reason });
   };
 
   const route = async (server: ViteDevServer, req: IncomingMessage, res: ServerResponse) => {
     const path = new URL(req.url ?? '/', 'http://localhost').pathname;
     if (path === '/' && req.method === 'GET') return sendHtml(res, shell());
-    if (path === '/api/pages' && req.method === 'GET') return sendJson(res, 200, { pages: await listPages() });
+    if (path === '/api/pages' && req.method === 'GET') return sendJson(res, 200, { pages: await listPages(), site });
     const id = path.match(/^\/api\/pages\/([^/]+)$/)?.[1];
     if (id === undefined) return sendJson(res, 404, { error: 'Rota desconhecida.' });
     if (!PAGE_ID.test(id)) return sendJson(res, 400, { error: 'Id de página inválido.' });
@@ -119,6 +142,7 @@ export default function blocksEditor(options: BlocksEditorOptions = {}): AstroIn
       },
       'astro:config:done': ({ config }) => {
         pagesUrl = new URL(pagesDir, config.root);
+        site = config.site;
       },
       'astro:server:setup': ({ server, logger }) => {
         server.middlewares.use('/_blocos', (req, res, next) => {
