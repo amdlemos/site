@@ -3,7 +3,7 @@ import { arts } from './catalog';
 
 type ArtName = keyof typeof arts;
 const pair = (title: string) =>
-  z.tuple([z.string().meta({ title: 'Esquerda' }), z.string().meta({ title: 'Direita' })]).meta({ title });
+  z.tuple([z.string().meta({ title: 'Esquerda', inline: true }), z.string().meta({ title: 'Direita', inline: true })]).meta({ title });
 
 /** Props do bloco do separador, desenhado por AsciiDividerBlock. A arte vem pelo nome, como no JSON. */
 export const asciiDividerProps = z

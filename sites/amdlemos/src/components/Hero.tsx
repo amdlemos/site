@@ -1,3 +1,4 @@
+import { useBlockEditing } from '@amdlemos/blocos/blocks/editing';
 import type { BlockProps } from '../blocks/schemas';
 import heroSource from './Hero.tsx?raw';
 import cymhDesktop from '../assets/cymh/home-desktop.webp';
@@ -49,6 +50,8 @@ function codeLines(props: Props) {
 
 export default function Hero(props: Props) {
   const { eyebrow, title, description, primary, secondary, showcase } = props;
+  // No editor, o texto dos campos editáveis na própria prévia vem do contexto, para a janela de código.
+  const source = (useBlockEditing()?.props as Props | undefined) ?? props;
   return (
     <section aria-labelledby="hero-title" className="hero__section">
       <div className="hero__layout">
@@ -65,7 +68,7 @@ export default function Hero(props: Props) {
           <div className="hero__code" aria-hidden="true">
             <p className="hero__code-file">src/components/Hero.tsx</p>
             <ol className="hero__code-lines">
-              {codeLines(props).map((line) => (
+              {codeLines(source).map((line) => (
                 <li key={line.number} className={line.current ? 'hero__code-line hero__code-line--current' : 'hero__code-line'}>
                   <span className="hero__code-number">{line.number}</span>
                   <code dangerouslySetInnerHTML={{ __html: line.html }} />

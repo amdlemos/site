@@ -23,6 +23,7 @@
     "./ascii/block": "./src/ascii/block.ts",
     "./blocks": "./src/blocks/blocks.ts",
     "./blocks/Blocks.astro": "./src/blocks/Blocks.astro",
+    "./blocks/editing": "./src/blocks/editing.ts",
     "./editor": "./src/editor/integration.ts",
     "./editor/client": "./src/editor/client.tsx"
   },

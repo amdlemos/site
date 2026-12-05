@@ -1,8 +1,9 @@
-import { Puck, type ComponentConfig, type Config, type Data, type Dictionary, type Viewports } from '@puckeditor/core';
+import { Puck, createUsePuck, type ComponentConfig, type Config, type Data, type Dictionary, type Viewports } from '@puckeditor/core';
 import '@puckeditor/core/puck.css';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { components, styles } from 'virtual:@amdlemos/blocos/editor/site';
+import { BlockEditing } from '../blocks/editing';
 import { defaultValue, fromPuck, issueLabel, objectFields, toPuck, type Schema } from './fields';
 
 /**
@@ -16,6 +17,7 @@ type Loaded = { config: Config; data: Data; schemas: Record<string, Schema>; pag
 
 const API = '/_blocos/api/pages';
 const pageId = new URLSearchParams(location.search).get('pagina') ?? 'home';
+const usePuck = createUsePuck();
 
 const ptBR: Dictionary = {
   'header-publish': 'Publicar',
@@ -115,11 +117,19 @@ function HeaderActions({ children }: { children: ReactNode }) {
 
 const overrides = { iframe: SiteStyles, headerActions: HeaderActions };
 
-/** Um bloco na prévia: o componente do site, com as props no formato do JSON. */
+/**
+ * Um bloco na prévia: o componente do site, com as props no formato do JSON. Os campos editáveis na
+ * página chegam como elementos; o texto deles vai por contexto, nas props como estão nos dados.
+ */
 function Block({ type, schema, props }: { type: string; schema: Schema; props: Record<string, unknown> }) {
+  const raw = usePuck((state) => state.getItemById(String(props.id))?.props);
   const Component = components[type];
   if (!Component) return <p>Sem componente para o bloco {type}.</p>;
-  return <Component {...(fromPuck(schema, props) as Record<string, unknown>)} />;
+  return (
+    <BlockEditing.Provider value={{ props: fromPuck(schema, raw ?? props) as Record<string, unknown> }}>
+      <Component {...(fromPuck(schema, props) as Record<string, unknown>)} />
+    </BlockEditing.Provider>
+  );
 }
 
 /** Configuração do Puck: um componente por schema de bloco, com os campos gerados do schema. */

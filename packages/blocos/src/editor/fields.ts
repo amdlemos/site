@@ -7,6 +7,8 @@ export interface Schema {
   title?: string;
   description?: string;
   multiline?: boolean;
+  /** Texto visível na página, editado na própria prévia. */
+  inline?: boolean;
   enum?: string[];
   pattern?: string;
   minimum?: number;
@@ -140,7 +142,7 @@ function field(schema: Schema, key: string, optional: boolean): Field {
   if (isNumber(schema)) {
     return { ...base, type: 'number', min: schema.minimum ?? schema.exclusiveMinimum, step: schema.type === 'integer' ? 1 : undefined };
   }
-  return { ...base, type: schema.multiline ? 'textarea' : 'text' };
+  return { ...base, type: schema.multiline ? 'textarea' : 'text', contentEditable: schema.inline === true };
 }
 
 /** Campos do Puck para as props de um objeto do schema, na ordem do schema. */
