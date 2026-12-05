@@ -24,7 +24,7 @@ A inspiração é a apresentação pública atual de [Filament](https://filament
 
 A sequência atual é header; Hero; ServiceOverview; serviços; benefícios; caso CYMH; processo; sobre; separador da Catedral; FAQ; contato; footer. ServiceOverview é uma representação reutilizável do site institucional, presença local e contato, com estilos próprios e sem dependência do Hero. Header, serviços e demais seções conservam seu conteúdo e seus estilos.
 
-O hero tem texto à esquerda e vitrine à direita. O texto traz o marcador “Sites e sistemas · Maringá · PR”, o H1, a descrição de sites institucionais para Maringá e região, sem garantia de resultado, e as duas ações. A vitrine sobrepõe três camadas: ao fundo, uma janela grafite com o trecho real do próprio Hero.astro; na frente, a página inicial da CYMH num navegador e no celular. Verde aparece no marcador, na ação principal e na linha destacada do código.
+O hero tem texto à esquerda e vitrine à direita. O texto traz o marcador “Sites e sistemas · Maringá · PR”, o H1, a descrição de sites institucionais para Maringá e região, sem garantia de resultado, e as duas ações. A vitrine sobrepõe três camadas: ao fundo, uma janela grafite com o trecho real do próprio Hero.tsx; na frente, a página inicial da CYMH num navegador e no celular. Verde aparece no marcador, na ação principal e na linha destacada do código.
 
 A representação estática permanece intacta: um módulo grafite representa a estrutura do site, um módulo mostra o traçado local e outro representa o caminho de contato. Paths, círculos, ponto quadrado, textos, cores e geometria interna permanecem iguais na extração para ServiceOverview. A legenda visível foi removida; o figure conserva uma descrição acessível. Os quatro links de capacidades também foram removidos porque repetiam as quatro entregas da seção de serviços imediatamente seguinte. Não há conteúdo ou ação entre ServiceOverview e serviços.
 
@@ -103,7 +103,7 @@ A ilustração vetorial do hero saiu: foi considerada genérica, e as rodadas s�
 
 O marcador “Sites e sistemas” foi aprovado pelo responsável, para deixar claro que a empresa faz sites e sistemas; serviços e produtos continuam descritos como estão.
 
-A janela de código lê o próprio Hero.astro no build e mostra o trecho da introdução até as ações, com os números de linha reais. Desde que o texto da home passou para home.json, cada expressão do trecho, como {title}, é trocada pelo valor da prop: a janela mostra a marcação que a página recebe, sem cópia para manter. Ela é decorativa e fica fora da árvore de acessibilidade; as duas capturas têm texto alternativo. As capturas são as mesmas do caso CYMH. A sombra e a borda de celular são exceção autorizada à regra de superfícies sem sombra e sem mockup, restrita ao hero.
+A janela de código lê o próprio Hero.tsx no build e mostra o trecho da introdução até as ações, com os números de linha reais. Desde que o texto da home passou para home.json, cada expressão do trecho, como {title}, é trocada pelo valor da prop, e className aparece como class: a janela mostra a marcação que a página recebe, sem cópia para manter. Ela é decorativa e fica fora da árvore de acessibilidade; as duas capturas têm texto alternativo. As capturas são as mesmas do caso CYMH. A sombra e a borda de celular são exceção autorizada à regra de superfícies sem sombra e sem mockup, restrita ao hero.
 
 O separador da Catedral fica entre Sobre e Dúvidas porque as duas seções são claras em todas as larguras. Antes de Sobre ele se fundiria ao último passo grafite do processo no celular, e perto do caso CYMH se perderia no fundo escuro. `</section>` e `<section id="duvidas">` marcam a passagem entre as seções. A faixa inteira é decorativa.
 
@@ -118,3 +118,7 @@ Novas artes podem sair de fotos com o executável ascii-art do pacote (npm run a
 ## Home montada por blocos
 
 A home passou a ser desenhada a partir de src/content/pages/home.json, uma lista ordenada de blocos com tipo e props, validada no build. Os textos saíram dos componentes para o JSON, para que escolher, ordenar e editar seções vire edição de dados e, depois, trabalho de um editor. A página publicada não mudou, salvo os números de linha da janela do hero, que acompanham a nova posição do trecho no arquivo. Os dados do negócio continuam em site.ts, e cabeçalho e rodapé continuam no layout, como moldura da página.
+
+## Blocos em React
+
+Os blocos da home e a arte em caracteres passaram a ser componentes React, para que o editor visual desenhe a prévia com os mesmos componentes do site, sem uma segunda versão de cada bloco. O Astro continua gerando o HTML no build: a página não recebe JavaScript, e a integração do React fica de fora, porque publicaria o runtime mesmo sem uso. A página publicada não mudou, salvo a janela do hero, que mostra Hero.tsx com os números de linha desse arquivo. Os títulos de duas linhas da visão geral quebram por white-space: pre-line, não por <br>, para o texto chegar inteiro ao elemento.

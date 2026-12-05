@@ -1,25 +1,31 @@
 # @amdlemos/blocos
 
-Componentes Astro reutilizáveis da AMDLEMOS, distribuídos como fonte: o site que instala o pacote compila os arquivos `.astro` e `.ts` que importa. Requer Astro 7 e Node.js 22.12 ou superior.
+Componentes reutilizáveis dos sites Astro da AMDLEMOS, distribuídos como fonte: o site que instala o pacote compila os arquivos `.astro`, `.ts` e `.tsx` que importa. Blocos e arte em caracteres são componentes React que viram HTML no build, sem JavaScript na página. Requer Astro 7, React 19 e Node.js 22.12 ou superior.
 
 ## Instalação
 
-Neste monorepo, declare a dependência no `package.json` do site e rode `npm install` na raiz:
+Neste monorepo, declare as dependências no `package.json` do site e rode `npm install` na raiz:
 
 ```json
-"@amdlemos/blocos": "^0.1.0"
+"@amdlemos/blocos": "^0.1.0",
+"react": "^19.3.1",
+"react-dom": "^19.3.1"
 ```
 
-O pacote ainda é privado. A distribuição para outros repositórios, como o cymh-site, é decidida no plano 003.
+O site compila JSX com o runtime do React: no `tsconfig.json`, `"jsx": "react-jsx"` e `"jsxImportSource": "react"`. A integração `@astrojs/react` não é necessária, porque nada é hidratado; com ela, o build publicaria o runtime do React mesmo sem uso.
+
+O pacote ainda é privado. A distribuição para outros repositórios, como o cymh-site, fica para um plano futuro.
 
 ## Páginas por blocos
 
 Uma página é uma lista ordenada de blocos `{ "type": ..., "props": ... }`. O pacote traz o contrato; a lista de blocos é de cada site.
 
-- `@amdlemos/blocos/blocks`: `pageSchema(schemas)` monta o schema de uma página a partir do schema zod (`astro/zod`) das props de cada tipo de bloco. Tipo desconhecido, prop inválida ou chave a mais param o build citando o campo, como `blocks.3.props.title`. `BlockComponents<typeof schemas>` tipa o mapa de componentes: o `astro check` acusa tipo sem componente e props que não servem ao componente.
-- `@amdlemos/blocos/blocks/Blocks.astro` desenha os blocos de uma página, na ordem, com o componente de cada tipo.
+- `@amdlemos/blocos/blocks`: `pageSchema(schemas)` monta o schema de uma página a partir do schema zod (`astro/zod`) das props de cada tipo de bloco. Tipo desconhecido, prop inválida ou chave a mais param o build citando o campo, como `blocks.3.props.title`. `BlockComponents<typeof schemas>` tipa o mapa de componentes React: o `astro check` acusa tipo sem componente e props que não servem ao componente.
+- `@amdlemos/blocos/blocks/Blocks.astro` desenha os blocos de uma página, na ordem, com o componente de cada tipo, como HTML estático (`renderToStaticMarkup`). O CSS que um componente importa entra na página pelo Astro. O React põe um `<link rel="preload">` antes de cada imagem sem `loading="lazy"`; o `Blocks.astro` tira esses links.
 
 Guarde os schemas num módulo sem componentes, porque o `content.config.ts` o importa, e ligue os componentes noutro. Use `z.strictObject` nas props, para que uma chave errada no JSON pare o build em vez de sumir.
+
+Cada componente é uma função React que recebe as props do bloco. Ele só roda no build: estado, efeitos e eventos não chegam à página.
 
 ```ts
 // src/blocks/schemas.ts
@@ -36,8 +42,8 @@ export const schemas = {
 ```ts
 // src/blocks/components.ts
 import type { BlockComponents } from '@amdlemos/blocos/blocks';
-import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider.astro';
-import Hero from '../components/Hero.astro';
+import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider';
+import Hero from '../components/Hero';
 import type { schemas } from './schemas';
 
 export const components: BlockComponents<typeof schemas> = { hero: Hero, 'ascii-divider': AsciiDivider };
@@ -92,16 +98,16 @@ export default defineConfig({
 
 ## Arte em caracteres
 
-```astro
----
-import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider.astro';
+```tsx
+import AsciiDivider from '@amdlemos/blocos/ascii/AsciiDivider';
 import { catedral } from '@amdlemos/blocos/ascii/arts/catedral';
----
+
 <AsciiDivider art={catedral} size={6}
   labels={['</section>', '<section id="duvidas">']}
   captions={['Maringá · PR', '23°25′ S · 51°56′ O']} />
 ```
 
+- Os componentes são React: use-os como bloco de página ou dentro de outro componente React. Um template `.astro` só os desenha com a integração `@astrojs/react`.
 - `AsciiDivider` é uma faixa decorativa com a arte no centro, rótulos dos dois lados da base e legendas abaixo da linha. Props: `art`, `size` (px da fonte, padrão 6, 15% menor no celular), `labels` e `captions` (pares de texto, opcionais).
 - `AsciiArt` desenha só a arte. Props: `art`, `size` e `label`; com `label` vira imagem acessível, sem ele é decorativa.
 - Como bloco de página, use `asciiDividerProps`, de `@amdlemos/blocos/ascii/block`, com o componente `AsciiDivider`. No JSON a arte vem pelo nome (`"art": "catedral"`), e o schema a troca pelo desenho; as demais props são `size`, `labels` e `captions`.

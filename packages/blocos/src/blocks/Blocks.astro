@@ -1,17 +1,23 @@
 ---
+import { createElement, type FunctionComponent } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
 import type { PageBlock } from './blocks';
 
 interface Props {
-  /** Componente de cada tipo de bloco do site. */
-  components: Record<string, (props: any) => any>;
+  /** Componente React de cada tipo de bloco do site. */
+  components: Record<string, FunctionComponent<any>>;
   /** Blocos da página na ordem de exibição, já validados pela coleção. */
   blocks: PageBlock[];
 }
 
 const { components, blocks } = Astro.props;
----
-{blocks.map(({ type, props }) => {
+
+// Cada bloco vira HTML sem JavaScript. O React põe antes do HTML um <link rel="preload"> para cada
+// imagem sem loading="lazy"; as imagens já estão no HTML e o <head> é do layout, então os links saem.
+const render = ({ type, props }: PageBlock) => {
   const Component = components[type];
   if (!Component) throw new Error(`Blocos: o tipo "${type}" não tem componente.`);
-  return <Component {...props} />;
-})}
+  return renderToStaticMarkup(createElement(Component, props)).replace(/^(<link rel="preload"[^>]*>)+/, '');
+};
+---
+{blocks.map((block) => <Fragment set:html={render(block)} />)}

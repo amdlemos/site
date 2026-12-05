@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 npm workspaces monorepo for AMDLEMOS.
 
 - `sites/amdlemos/` — the institutional site, published at amdlemos.com. Read `sites/amdlemos/CLAUDE.md` before working there; `sites/amdlemos/DESIGN.md` is its decision record.
-- `packages/blocos/` — `@amdlemos/blocos`, reusable Astro components shipped as source (`.astro` and `.ts`, no build step). See `packages/blocos/README.md`.
+- `packages/blocos/` — `@amdlemos/blocos`, reusable components for the Astro sites shipped as source (`.astro`, `.ts` and `.tsx`, no build step); blocks are React rendered to static HTML at build time. See `packages/blocos/README.md`.
 - `plans/` — one folder per PR, recording decisions.
 - `apps/` — reserved for the hosted version of the block editor.
 

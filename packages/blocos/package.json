@@ -2,7 +2,7 @@
   "name": "@amdlemos/blocos",
   "version": "0.1.0",
   "private": true,
-  "description": "Componentes Astro reutilizáveis da AMDLEMOS.",
+  "description": "Componentes reutilizáveis dos sites da AMDLEMOS, em Astro e React.",
   "keywords": [
     "astro-component"
   ],
@@ -15,8 +15,8 @@
     "bin"
   ],
   "exports": {
-    "./ascii/AsciiArt.astro": "./src/ascii/AsciiArt.astro",
-    "./ascii/AsciiDivider.astro": "./src/ascii/AsciiDivider.astro",
+    "./ascii/AsciiArt": "./src/ascii/AsciiArt.tsx",
+    "./ascii/AsciiDivider": "./src/ascii/AsciiDivider.tsx",
     "./ascii/art": "./src/ascii/art.ts",
     "./ascii/arts/*": "./src/ascii/arts/*.ts",
     "./ascii/block": "./src/ascii/block.ts",
@@ -34,6 +34,8 @@
   },
   "peerDependencies": {
     "astro": "^7.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
     "sharp": "^0.35.0"
   },
   "peerDependenciesMeta": {
@@ -43,6 +45,8 @@
   },
   "devDependencies": {
     "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3"
   }
 }

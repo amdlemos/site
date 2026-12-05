@@ -14,10 +14,14 @@
   },
   "dependencies": {
     "@amdlemos/blocos": "^0.1.0",
-    "astro": "7.3.5"
+    "astro": "7.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^5.9.3"
   }
 }

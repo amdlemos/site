@@ -1,17 +1,18 @@
 import { z } from 'astro/zod';
+import type { ReactNode } from 'react';
 
 /**
  * Contrato de blocos. Uma página é uma lista ordenada de blocos { type, props }. Cada site declara o
  * schema zod das props de cada tipo de bloco num módulo sem componentes, porque o content.config.ts
- * o importa, e liga cada tipo ao seu componente num mapa à parte, tipado com BlockComponents.
+ * o importa, e liga cada tipo ao seu componente React num mapa à parte, tipado com BlockComponents.
  */
 
 /** Schema das props de cada tipo de bloco, pelo nome do tipo. */
 export type BlockSchemas = Record<string, z.ZodType<Record<string, unknown>>>;
 
-/** Componente de cada tipo de bloco: exige um por schema e confere que as props servem a ele. */
+/** Componente React de cada tipo de bloco: exige um por schema e confere que as props servem a ele. */
 export type BlockComponents<S extends BlockSchemas> = {
-  [K in keyof S]: (props: z.output<S[K]>) => any;
+  [K in keyof S]: (props: z.output<S[K]>) => ReactNode;
 };
 
 export interface PageBlock {

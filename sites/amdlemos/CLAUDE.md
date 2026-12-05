@@ -4,22 +4,23 @@ Rules for the site in `sites/amdlemos`, published at amdlemos.com. Paths below a
 
 ## Architecture
 
-Static Astro site (`output: 'static'`, `trailingSlash: 'always'`), a single institutional home for AMDLEMOS (web sites for small businesses in Maringá, PR). No client framework, hydration, backend, CMS, analytics or forms; there must be no executable JavaScript. All assets and the font (Instrument Sans WOFF2) are local.
+Static Astro site (`output: 'static'`, `trailingSlash: 'always'`), a single institutional home for AMDLEMOS (web sites for small businesses in Maringá, PR). Section components are React, rendered to HTML at build time; nothing is hydrated, and there is no client framework, backend, CMS, analytics or forms: there must be no executable JavaScript. All assets and the font (Instrument Sans WOFF2) are local.
 
-- `src/pages/index.astro` renders the page `home` of the `pages` collection (`src/content/pages/home.json`) between the header and the footer, with `Blocks.astro` from `@amdlemos/blocos`. The block order lives in `home.json`; today: Hero, ServiceOverview, Services, Benefits, CymhCase, Process, About, the Catedral `AsciiDivider` (from `@amdlemos/blocos`), Faq, Contact. Each section component is a full section.
+- `src/pages/index.astro` renders the page `home` of the `pages` collection (`src/content/pages/home.json`) between the header and the footer, with `Blocks.astro` from `@amdlemos/blocos`. The block order lives in `home.json`; today: Hero, ServiceOverview, Services, Benefits, CymhCase, Process, About, the Catedral `AsciiDivider` (from `@amdlemos/blocos`), Faq, Contact. Each section component (`src/components/<Name>.tsx`) is a full section.
 - `src/layouts/BaseLayout.astro` owns language, meta/SEO and Organization JSON-LD.
 - `src/config/site.ts` is the single source of confirmed business data (origin, WhatsApp, phone, email, address, CNPJ, CYMH URL, social image). It validates values at build time (throws on non-HTTPS or malformed input). `astro.config.ts` reads `origin` from it.
 - `src/pages/robots.txt.ts` and `sitemap.xml.ts` are generated from `site.ts`.
 - `Brand.astro` is the wordmark (lowercase `amdlemos`, square green dot).
-- Styling is plain CSS in `src/styles/global.css` (design tokens + section rules); it also maps the `--ascii-*` theme of `@amdlemos/blocos` to the site tokens.
+- Styling is plain CSS in `src/styles/global.css` (design tokens + section rules); it also maps the `--ascii-*` theme of `@amdlemos/blocos` to the site tokens. `src/components/ServiceOverview.css`, imported by its component, holds that section's rules.
 
 ### Blocks and page text
 
 - The editorial text of the home lives in `src/content/pages/home.json`, not in components. Section components receive it as props and keep only structure, images, icons and review-mode notices.
 - `src/blocks/schemas.ts` holds the zod schema of each block's props and must not import components: `src/content.config.ts` reads it to validate pages, and an unknown type, invalid prop or extra key stops the build with the field path. `src/blocks/components.ts` maps each type to its component; its type makes `npm run check` fail when a schema has no component or the props do not fit it.
-- To add a block: add its schema to `schemas.ts`, with a pt-BR `.meta({ title })` on the block and on every field, write the component with `type Props = BlockProps<'type'>`, add it to `components.ts`, then use it in the page JSON.
-- Business data stays in `src/config/site.ts`; never copy contact data into the JSON. Order markers (01, 02…) come from the item position, and `\n` in a title breaks the line.
-- The Hero code window reads `Hero.astro` itself and replaces each `{path}` expression of the excerpt with the prop value; keep the excerpt expressions as plain prop paths.
+- To add a block: add its schema to `schemas.ts`, with a pt-BR `.meta({ title })` on the block and on every field, write the React component in `src/components/<Name>.tsx` (default export, props typed `BlockProps<'type'>`), add it to `components.ts`, then use it in the page JSON.
+- Components run only at build time: `Blocks.astro` from `@amdlemos/blocos` turns them into HTML with `renderToStaticMarkup`. Never add `@astrojs/react` or `client:*` directives to the build; state, effects and event handlers never reach the page. Use `className`, camelCase SVG props (`strokeWidth`) and a `key` on list items. Header, footer and `Brand` stay `.astro`.
+- Business data stays in `src/config/site.ts`; never copy contact data into the JSON. Order markers (01, 02…) come from the item position, and `\n` in a title breaks the line through `white-space: pre-line` on that title's CSS rule.
+- The Hero code window reads `Hero.tsx` itself, shows `className` as `class` and replaces each `{path}` expression of the excerpt with the prop value; keep each excerpt element on one line and its expressions as plain prop paths.
 - With `npm run dev`, `/_blocos/` opens the block editor of `@amdlemos/blocos` (enabled in `astro.config.ts`; dev server only, nothing in the build). Its forms come from the schema labels: `title` names the field, `multiline: true` makes a text box, `description` is the hint. Saving validates and writes `src/content/pages/<id>.json`; review that diff and commit it by hand, like any source change.
 
 ### Review-mode defaults (important)

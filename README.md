@@ -5,7 +5,7 @@ Monorepo da AMDLEMOS com npm workspaces: o site institucional e os componentes r
 ## Estrutura
 
 - `sites/amdlemos/` — site publicado em amdlemos.com. Configuração, regras e decisões estão no README, no CLAUDE.md e no DESIGN.md da pasta.
-- `packages/blocos/` — pacote `@amdlemos/blocos`, com componentes Astro distribuídos como fonte. Hoje traz o contrato de páginas por blocos, o editor local de páginas, a arte em caracteres (AsciiArt e AsciiDivider) e o gerador `ascii-art`.
+- `packages/blocos/` — pacote `@amdlemos/blocos`, com componentes para os sites Astro distribuídos como fonte (blocos em React, que viram HTML no build). Hoje traz o contrato de páginas por blocos, o editor local de páginas, a arte em caracteres (AsciiArt e AsciiDivider) e o gerador `ascii-art`.
 - `plans/` — um plano por PR, com as decisões e o que ficou de fora.
 - `apps/` — reservada à versão hospedada do editor de blocos.
 
